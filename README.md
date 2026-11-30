@@ -377,7 +377,7 @@ los detectores son iniciales y conviene ajustarlos con pruebas en un teléfono r
 Flutter consume la API HTTP; el teléfono no se conecta directamente a MySQL.
 La aplicación ofrece registro y login para acceder al supermercado, sin una
 vista de administración de usuarios. La URL predeterminada es el backend
-desplegado, `https://smartmarket-api.onrender.com/api`, así que `flutter run`
+desplegado, `https://smartmarket-api-nkhp.onrender.com/api`, así que `flutter run`
 y las compilaciones de release usan el servidor en la nube.
 
 Para trabajar contra el backend local, inicia `npm run dev` desde `backend/` y
