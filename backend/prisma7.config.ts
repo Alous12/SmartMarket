@@ -8,7 +8,11 @@ function databaseUrl(): string | undefined {
   if (!DB_HOST || !DB_USER || !DB_NAME) return undefined;
   const user = encodeURIComponent(DB_USER);
   const password = encodeURIComponent(DB_PASSWORD ?? "");
-  return `mysql://${user}:${password}@${DB_HOST}:${DB_PORT ?? "3306"}/${DB_NAME}`;
+  const url = `mysql://${user}:${password}@${DB_HOST}:${DB_PORT ?? "3306"}/${DB_NAME}`;
+  if (process.env.DB_SSL?.trim().toLowerCase() !== "true") return url;
+  const rejectUnauthorized =
+    process.env.DB_SSL_REJECT_UNAUTHORIZED?.trim().toLowerCase() !== "false";
+  return `${url}?sslaccept=${rejectUnauthorized ? "strict" : "accept_invalid_certs"}`;
 }
 
 export default defineConfig({

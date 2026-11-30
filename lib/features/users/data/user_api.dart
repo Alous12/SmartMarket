@@ -6,9 +6,11 @@ import 'package:http/http.dart' as http;
 
 import '../domain/entities/user.dart';
 
+/// Backend desplegado en Render. Para desarrollo local usa
+/// `--dart-define=API_BASE_URL=http://10.0.2.2:3000/api`.
 const apiBaseUrl = String.fromEnvironment(
   'API_BASE_URL',
-  defaultValue: 'http://10.0.2.2:3000/api',
+  defaultValue: 'https://smartmarket-api.onrender.com/api',
 );
 
 /// Interruptores de Perfil que ajustan cómo elige el asistente.

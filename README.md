@@ -376,13 +376,15 @@ los detectores son iniciales y conviene ajustarlos con pruebas en un teléfono r
 
 Flutter consume la API HTTP; el teléfono no se conecta directamente a MySQL.
 La aplicación ofrece registro y login para acceder al supermercado, sin una
-vista de administración de usuarios. La URL predeterminada es
-`http://10.0.2.2:3000/api`, que permite al emulador Android acceder al servidor
-que corre en la computadora. Inicia el backend con `npm run dev` desde
-`backend/` y ejecuta Flutter en modo depuración:
+vista de administración de usuarios. La URL predeterminada es el backend
+desplegado, `https://smartmarket-api.onrender.com/api`, así que `flutter run`
+y las compilaciones de release usan el servidor en la nube.
+
+Para trabajar contra el backend local, inicia `npm run dev` desde `backend/` y
+pasa la URL del emulador Android (`10.0.2.2` apunta a la computadora):
 
 ```bash
-flutter run
+flutter run --dart-define=API_BASE_URL=http://10.0.2.2:3000/api
 ```
 
 En un teléfono físico, indica la IP local de la computadora (ambos deben estar
