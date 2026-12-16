@@ -86,7 +86,8 @@ export async function generateJson(
             contents: [{ role: 'user', parts: [{ text: input.userText }] }],
             generationConfig: {
               temperature: 0.2,
-              maxOutputTokens: input.maxOutputTokens ?? 4096,
+              candidateCount: 1,
+              maxOutputTokens: input.maxOutputTokens ?? 1024,
               responseMimeType: 'application/json',
               responseSchema: geminiSchema(input.responseSchema),
             },

@@ -28,6 +28,10 @@
 	<true/>
 	<key>NSMotionUsageDescription</key>
 	<string>SmartMarket detecta tus pasos para mover tu personaje por la ruta de compra.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>SmartMarket usa el micrófono para convertir tus consultas al asistente en texto.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>SmartMarket usa el reconocimiento de voz para escribir las órdenes que dictas al asistente.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

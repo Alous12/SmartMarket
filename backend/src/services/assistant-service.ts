@@ -16,15 +16,17 @@ import * as productRepository from '../repositories/product-repository.js';
 import * as shoppingListRepository from '../repositories/shopping-list-repository.js';
 import { AiServiceError } from './ai/ai-error.js';
 import { recommendProducts } from './ai/product-recommendations.js';
-import { availableModels, generateJson, resolveModel, type AiModel } from './ai/ai-provider.js';
 import {
-  buildRecipeInstruction,
+  availableModels,
+  generateJson,
+  resolveModel,
+  type AiModel,
+} from './ai/ai-provider.js';
+import {
   buildCompactRecipeInstruction,
   compactRecipeResponseSchema,
   maxAnalyzedPromptLength,
-  parseRecipeAnalysis,
   parseCompactRecipeAnalysis,
-  recipeResponseSchema,
   type RecipeAnalysis,
 } from './ai/recipe-analysis.js';
 import { parseAssistantRequest } from './assistant-prompt.js';
@@ -135,7 +137,10 @@ async function startProcessing(
 }
 
 /** HU-14 y HU-15: la IA decide si la petición es una receta y extrae sus ingredientes. */
-async function analyzePrompt(prompt: string, model: AiModel): Promise<RecipeAnalysis> {
+async function analyzePrompt(
+  prompt: string,
+  model: AiModel,
+): Promise<RecipeAnalysis> {
   if (prompt.length > maxAnalyzedPromptLength) {
     return {
       isRecipe: false,
@@ -143,16 +148,17 @@ async function analyzePrompt(prompt: string, model: AiModel): Promise<RecipeAnal
     };
   }
   const catalogNames = await ingredientRepository.findAllNames();
-  const compact = model.id.startsWith('ollama:');
   const output = await generateJson({
-    systemInstruction: compact
-      ? buildCompactRecipeInstruction(catalogNames)
-      : buildRecipeInstruction(catalogNames),
+    systemInstruction: buildCompactRecipeInstruction(catalogNames),
     userText: prompt,
-    responseSchema: compact ? compactRecipeResponseSchema : recipeResponseSchema,
+    responseSchema: compactRecipeResponseSchema,
+    // Una receta compleja puede necesitar muchos ingredientes. Este valor es
+    // solo un techo de seguridad; Gemini cobra/genera los tokens que realmente
+    // usa, por lo que reducirlo no optimiza una respuesta normal y sí podría
+    // truncar una lista extensa.
     maxOutputTokens: 3072,
   }, model);
-  return compact ? parseCompactRecipeAnalysis(output) : parseRecipeAnalysis(output);
+  return parseCompactRecipeAnalysis(output);
 }
 
 async function answerAdminQuestion(
@@ -170,7 +176,7 @@ async function answerAdminQuestion(
     systemInstruction: buildAdminAssistantQueryInstruction(categories),
     userText: request.prompt,
     responseSchema: adminAssistantQuerySchema,
-    maxOutputTokens: 256,
+    maxOutputTokens: 192,
   }, model));
   const query = enforceAdminIntent(request.prompt, parsedQuery);
   if (query.category) {
@@ -191,7 +197,7 @@ async function answerAdminQuestion(
     systemInstruction: buildAdminAssistantInstruction(branch, query, inventory),
     userText: request.prompt,
     responseSchema: adminAssistantResponseSchema,
-    maxOutputTokens: 350,
+    maxOutputTokens: 256,
   }, model);
   return {
     answer: parseAdminAssistantResponse(output),

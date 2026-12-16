@@ -1,6 +1,5 @@
 import { AiServiceError } from './ai-error.js';
 import { defaultGeminiModel, generateJson as generateGeminiJson } from './gemini-provider.js';
-import { generateOllamaJson } from './ollama-provider.js';
 
 export interface GenerateJsonInput {
   systemInstruction: string;
@@ -14,31 +13,31 @@ export interface AiModel {
   label: string;
 }
 
-function configuredOllamaModels(): string[] {
-  const defaultModel = process.env.OLLAMA_MODEL?.trim();
-  const additional = (process.env.OLLAMA_MODELS ?? '')
-    .split(',')
-    .map((name) => name.trim())
-    .filter(Boolean);
-  return [...new Set([...(defaultModel ? [defaultModel] : []), ...additional])];
+interface AiProviderDefinition {
+  id: string;
+  isConfigured: () => boolean;
+  model: () => AiModel;
+  generate: (input: GenerateJsonInput) => Promise<unknown>;
 }
 
+// Registro deliberadamente generico: agregar otro proveedor no requiere cambiar
+// los servicios del asistente, solo registrar otro adaptador aqui.
+const providers: AiProviderDefinition[] = [{
+  id: 'gemini',
+  isConfigured: () => Boolean(process.env.GEMINI_API_KEY?.trim()),
+  model: () => ({
+    id: 'gemini',
+    label: `Gemini (${process.env.GEMINI_MODEL?.trim() || defaultGeminiModel})`,
+  }),
+  generate: generateGeminiJson,
+}];
+
 export function availableModels(): AiModel[] {
-  const models: AiModel[] = [];
-  if (process.env.GEMINI_API_KEY?.trim()) {
-    models.push({ id: 'gemini', label: `Gemini (${process.env.GEMINI_MODEL?.trim() || defaultGeminiModel})` });
-  }
-  for (const ollamaModel of configuredOllamaModels()) {
-    models.push({ id: `ollama:${ollamaModel}`, label: `Ollama (${ollamaModel})` });
-  }
-  return models;
+  return providers.filter((provider) => provider.isConfigured()).map((provider) => provider.model());
 }
 
 export function resolveModel(id?: string): AiModel {
-  let selected = id ?? (process.env.AI_PROVIDER?.trim() || 'gemini');
-  if (selected === 'ollama' && process.env.OLLAMA_MODEL?.trim()) {
-    selected = `ollama:${process.env.OLLAMA_MODEL.trim()}`;
-  }
+  const selected = id ?? (process.env.AI_PROVIDER?.trim() || 'gemini');
   const model = availableModels().find((entry) => entry.id === selected);
   if (!model) {
     throw new AiServiceError(
@@ -50,9 +49,7 @@ export function resolveModel(id?: string): AiModel {
 }
 
 export function generateJson(input: GenerateJsonInput, model: AiModel): Promise<unknown> {
-  if (model.id === 'gemini') return generateGeminiJson(input);
-  if (model.id.startsWith('ollama:')) {
-    return generateOllamaJson(input, fetch, model.id.slice('ollama:'.length));
-  }
-  throw new AiServiceError(`Proveedor de IA desconocido: ${model.id}`);
+  const provider = providers.find((entry) => entry.id === model.id && entry.isConfigured());
+  if (provider) return provider.generate(input);
+  throw new AiServiceError(`Proveedor de IA desconocido o no configurado: ${model.id}`);
 }

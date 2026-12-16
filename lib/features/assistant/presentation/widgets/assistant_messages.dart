@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/format/currency.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../core/voice/voice_controls.dart';
 import '../../../../core/widgets/empty_or_error_state.dart';
 import '../../../../core/widgets/staggered_entrance.dart';
 import '../../domain/entities/assistant_request.dart';
@@ -110,7 +111,9 @@ class AssistantReply extends StatelessWidget {
         } else {
           stateKey = admin ? 'admin-processing' : 'processing';
           content = _Steps(
-            title: admin ? 'Consultando inventario' : recipeName ?? 'Analizando tu plato',
+            title: admin
+                ? 'Consultando inventario'
+                : recipeName ?? 'Analizando tu plato',
             steps: admin
                 ? const [
                     _Step('Entendiendo tu consulta…', _StepState.running),
@@ -118,7 +121,10 @@ class AssistantReply extends StatelessWidget {
                   ]
                 : [
                     recipeName == null
-                        ? const _Step('Identificando la receta…', _StepState.running)
+                        ? const _Step(
+                            'Identificando la receta…',
+                            _StepState.running,
+                          )
                         : const _Step('Receta reconocida', _StepState.done),
                     if (recipeName != null)
                       _Step(
@@ -127,7 +133,11 @@ class AssistantReply extends StatelessWidget {
                       ),
                     const _Step('Consultar el inventario', _StepState.pending),
                   ],
-            progress: admin ? 0.35 : recipeName == null ? 0.18 : 0.42,
+            progress: admin
+                ? 0.35
+                : recipeName == null
+                ? 0.18
+                : 0.42,
             showOpenList: !admin,
           );
         }
@@ -177,14 +187,48 @@ class AssistantReply extends StatelessWidget {
             border: Border.all(color: AppTheme.border, width: 1.5),
             borderRadius: BorderRadius.circular(AppTheme.radiusXL),
           ),
-          child: SmSwitcher(
-            size: true,
-            child: KeyedSubtree(key: ValueKey(stateKey), child: content),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SmSwitcher(
+                size: true,
+                child: KeyedSubtree(key: ValueKey(stateKey), child: content),
+              ),
+              if (request.isFinished) ...[
+                const SizedBox(height: 8),
+                const Divider(height: 1),
+                const SizedBox(height: 4),
+                VoicePlaybackButton(
+                  id: 'assistant-${request.id}',
+                  text: _spokenResponse(entry, currentBranchId),
+                ),
+              ],
+            ],
           ),
         ),
       ),
     );
   }
+}
+
+String _spokenResponse(AssistantChatEntry entry, int? currentBranchId) {
+  final request = entry.request;
+  if (request.message case final message? when message.trim().isNotEmpty) {
+    return message;
+  }
+  if (request.status == AssistantRequestStatus.completed) {
+    final ingredients = request.ingredients.map((item) => item.name).join(', ');
+    final availability = entry.availability;
+    return [
+      if (request.recipeName != null) 'Receta: ${request.recipeName}.',
+      if (ingredients.isNotEmpty) 'Ingredientes: $ingredients.',
+      if (availability != null) availability.summaryFor(currentBranchId),
+    ].join(' ');
+  }
+  return request.status == AssistantRequestStatus.rejected
+      ? 'No pude procesar esta petición.'
+      : 'Ocurrió un error al procesar esta petición.';
 }
 
 /// Cuadro lima con destellos: identidad del asistente.

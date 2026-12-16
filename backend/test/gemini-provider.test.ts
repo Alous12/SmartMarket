@@ -77,7 +77,8 @@ test('HU-14 CC1 y CC2: sends the user text unchanged with the instruction and sc
     type: 'OBJECT',
     properties: { nested: { type: 'OBJECT' } },
   });
-  assert.equal(body.generationConfig.maxOutputTokens, 4096);
+  assert.equal(body.generationConfig.maxOutputTokens, 1024);
+  assert.equal(body.generationConfig.candidateCount, 1);
 });
 
 test('permite limitar la salida por etapa', async () => {

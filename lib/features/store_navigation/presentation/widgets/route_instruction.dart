@@ -11,11 +11,13 @@ class RouteInstruction {
     required this.title,
     required this.subtitle,
     this.icon = Icons.turn_right,
+    this.speechKey,
   });
 
   final String title;
   final String subtitle;
   final IconData icon;
+  final String? speechKey;
 }
 
 /// Indicación para el momento actual de [session], al estilo de un navegador:
@@ -30,6 +32,7 @@ RouteInstruction routeInstruction({
     return const RouteInstruction(
       title: 'Arma tu ruta',
       subtitle: 'Elige los productos que buscas',
+      speechKey: 'idle',
     );
   }
   final walked = session.pose?.walked ?? 0;
@@ -46,14 +49,22 @@ RouteInstruction routeInstruction({
       return RouteInstruction(
         title: 'Dirígete a ${locationOf(current)}',
         subtitle: subtitle,
+        speechKey: 'stop-${session.nextProductIndex}-location',
       );
     }
-    if (!next.arriving) return _turn(next, subtitle);
+    if (!next.arriving) {
+      return _turn(
+        next,
+        subtitle,
+        'stop-${session.nextProductIndex}-turn-${next.kind.name}-${(walked + next.distance).round()}',
+      );
+    }
     if (next.distance >= 2) {
       return RouteInstruction(
         title: 'Sigue recto ${next.distance.round()} m',
         subtitle: subtitle,
         icon: Icons.straight,
+        speechKey: 'stop-${session.nextProductIndex}-approach',
       );
     }
     return RouteInstruction(
@@ -65,6 +76,7 @@ RouteInstruction routeInstruction({
       },
       subtitle: subtitle,
       icon: Icons.place,
+      speechKey: 'stop-${session.nextProductIndex}-arrival-${next.side?.name}',
     );
   }
   // Se recogió el último producto: ahí termina la ruta.
@@ -72,10 +84,15 @@ RouteInstruction routeInstruction({
     title: 'Ruta completada',
     subtitle: 'Ya recogiste todos tus productos',
     icon: Icons.check_circle_outline,
+    speechKey: 'complete',
   );
 }
 
-RouteInstruction _turn(NextInstruction next, String subtitle) {
+RouteInstruction _turn(
+  NextInstruction next,
+  String subtitle,
+  String speechKey,
+) {
   final action = switch (next.kind) {
     TurnKind.straight => 'sigue recto',
     TurnKind.slightLeft => 'gira levemente a la izquierda',
@@ -92,6 +109,7 @@ RouteInstruction _turn(NextInstruction next, String subtitle) {
         ? 'En $meters m, $action'
         : '${action[0].toUpperCase()}${action.substring(1)}',
     subtitle: subtitle,
+    speechKey: speechKey,
     icon: switch (next.kind) {
       TurnKind.straight => Icons.straight,
       TurnKind.slightLeft => Icons.turn_slight_left,

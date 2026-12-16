@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/theme/app_theme.dart';
+import '../../../../core/voice/voice_provider.dart';
+import '../../../../core/voice/voice_service.dart';
 import '../../../../core/widgets/horizontal_scroll_row.dart';
 import '../../../../core/widgets/sm_buttons.dart';
 import '../../../../core/widgets/staggered_entrance.dart';
@@ -36,9 +38,17 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
   bool _repeating = false;
   bool _selectingProduct = false;
   String? _selectedModel;
+  late final VoiceService _voice;
+
+  @override
+  void initState() {
+    super.initState();
+    _voice = ref.read(voiceServiceProvider);
+  }
 
   @override
   void dispose() {
+    _voice.cancelListening();
     _requestController.dispose();
     super.dispose();
   }
@@ -693,7 +703,7 @@ class _ModelChip extends StatelessWidget {
   }
 }
 
-class _RequestField extends StatelessWidget {
+class _RequestField extends ConsumerWidget {
   const _RequestField({
     required this.controller,
     required this.sending,
@@ -707,7 +717,7 @@ class _RequestField extends StatelessWidget {
   final bool admin;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final radius = BorderRadius.circular(AppTheme.radiusL);
     final border = OutlineInputBorder(
       borderRadius: radius,
@@ -743,6 +753,60 @@ class _RequestField extends StatelessWidget {
               ),
             ),
           ),
+        ),
+        const SizedBox(width: 12),
+        ListenableBuilder(
+          listenable: ref.watch(voiceServiceProvider),
+          builder: (context, _) {
+            final voice = ref.read(voiceServiceProvider);
+            return Tooltip(
+              message: voice.isListening
+                  ? 'Detener dictado'
+                  : 'Dictar consulta',
+              child: Semantics(
+                button: true,
+                toggled: voice.isListening,
+                label: voice.isListening
+                    ? 'Detener dictado por voz'
+                    : 'Dictar consulta por voz',
+                child: IconButton.filledTonal(
+                  onPressed: sending
+                      ? null
+                      : () async {
+                          await voice.toggleListening((text) {
+                            controller.value = TextEditingValue(
+                              text: text,
+                              selection: TextSelection.collapsed(
+                                offset: text.length,
+                              ),
+                            );
+                          });
+                          if (context.mounted && voice.error != null) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text(voice.error!)),
+                            );
+                          }
+                        },
+                  style: IconButton.styleFrom(
+                    minimumSize: const Size(60, 60),
+                    backgroundColor: voice.isListening
+                        ? AppTheme.danger.withValues(alpha: 0.12)
+                        : AppTheme.tint,
+                    foregroundColor: voice.isListening
+                        ? AppTheme.danger
+                        : AppTheme.green,
+                    shape: RoundedRectangleBorder(borderRadius: radius),
+                  ),
+                  icon: Icon(
+                    voice.isListening
+                        ? Icons.mic_rounded
+                        : Icons.mic_none_rounded,
+                    size: 27,
+                  ),
+                ),
+              ),
+            );
+          },
         ),
         const SizedBox(width: 12),
         Tooltip(
