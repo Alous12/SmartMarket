@@ -37,7 +37,7 @@ class VoiceService extends ChangeNotifier {
       _speechReady = await _speech.initialize(
         onStatus: (_) => notifyListeners(),
         onError: (error) {
-          _error = error.errorMsg;
+          _error = _friendlySpeechError(error.errorMsg);
           notifyListeners();
         },
       );
@@ -55,7 +55,10 @@ class VoiceService extends ChangeNotifier {
     }
   }
 
-  Future<void> toggleListening(ValueChanged<String> onText) async {
+  Future<void> toggleListening(
+    ValueChanged<String> onText, {
+    ValueChanged<String>? onFinalText,
+  }) async {
     _error = null;
     if (_speech.isListening) {
       await _speech.stop();
@@ -65,15 +68,26 @@ class VoiceService extends ChangeNotifier {
     await stop();
     if (!await _ensureSpeech()) return;
     try {
+      var finalResultHandled = false;
       await _speech.listen(
-        onResult: (SpeechRecognitionResult result) =>
-            onText(result.recognizedWords),
+        onResult: (SpeechRecognitionResult result) {
+          final text = result.recognizedWords;
+          onText(text);
+          if (result.finalResult &&
+              !finalResultHandled &&
+              text.trim().isNotEmpty) {
+            finalResultHandled = true;
+            onFinalText?.call(text);
+          }
+        },
         listenOptions: SpeechListenOptions(
           partialResults: true,
           cancelOnError: true,
-          listenMode: ListenMode.confirmation,
-          listenFor: const Duration(seconds: 30),
-          pauseFor: const Duration(seconds: 4),
+          // Los comandos pueden ser frases completas; el modo de confirmación
+          // suele detenerse demasiado pronto en emuladores y teléfonos lentos.
+          listenMode: ListenMode.dictation,
+          listenFor: const Duration(seconds: 45),
+          pauseFor: const Duration(seconds: 6),
           localeId: await _spanishLocale(),
         ),
       );
@@ -81,6 +95,27 @@ class VoiceService extends ChangeNotifier {
       _error = 'No se pudo escuchar. Revisa el permiso del micrófono.';
     }
     notifyListeners();
+  }
+
+  String _friendlySpeechError(String code) {
+    final normalized = code.toLowerCase();
+    if (normalized.contains('permission')) {
+      return 'SmartMarket no tiene permiso para usar el micrófono.';
+    }
+    if (normalized.contains('no_match') ||
+        normalized.contains('speech_timeout')) {
+      return 'No detecté voz. Habla cerca del micrófono y vuelve a intentarlo.';
+    }
+    if (normalized.contains('audio')) {
+      return 'Android no está recibiendo audio del micrófono.';
+    }
+    if (normalized.contains('network')) {
+      return 'El reconocimiento de voz necesita conexión a Internet.';
+    }
+    if (normalized.contains('busy')) {
+      return 'El reconocimiento de voz está ocupado. Inténtalo nuevamente.';
+    }
+    return 'No se pudo reconocer la voz ($code).';
   }
 
   Future<String?> _spanishLocale() async {

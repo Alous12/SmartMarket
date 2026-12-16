@@ -130,7 +130,6 @@ test('respects validated recommendations, exclusion and the best coverage branch
       { item_id: tomate.item_id, branch_id: other, product_id: 200 },
       { item_id: crema.item_id, branch_id: other, product_id: 202 },
     ],
-    requireRecommendation: true,
   });
   assert.equal(result.routes[0].branch_id, other);
   assert.equal(result.routes[0].stops.find((stop) => stop.item_id === crema.item_id)?.product_id, 202);
@@ -144,13 +143,13 @@ test('respects validated recommendations, exclusion and the best coverage branch
   assert.deepEqual(excluded.routes[0].missing, []);
 });
 
-test('does not silently select a candidate the AI omitted', () => {
+test('uses the best SQL-ranked candidate when the AI omits a choice', () => {
   const result = buildIngredientAvailability({
     items: [tomate], branchId: selected, branches,
     products: [product(selected, 10, 100, 'Tomate')], substitutions: [],
-    requireRecommendation: true,
   });
-  assert.equal(result.routes.length, 0);
+  assert.equal(result.routes.length, 1);
+  assert.equal(result.routes[0].stops[0].product_id, 100);
 });
 
 const tomate = item(1, 'Tomate', 10);

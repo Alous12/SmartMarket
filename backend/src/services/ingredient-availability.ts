@@ -22,7 +22,6 @@ export interface AvailabilityInput {
   choices?: ProductChoice[];
   preferLowerPrice?: boolean;
   recommendations?: ProductChoice[];
-  requireRecommendation?: boolean;
   preferences?: Array<{ ingredient_id: number; preference_type: 'PREFER' | 'AVOID' }>;
   preferredProducts?: number[];
   learnedIngredients?: Array<{ ingredient_id: number; preferred_ingredient_id: number }>;
@@ -58,7 +57,6 @@ export function buildIngredientAvailability({
   choices = [],
   preferLowerPrice = false,
   recommendations = [],
-  requireRecommendation = false,
   preferences = [],
   preferredProducts = [],
   learnedIngredients = [],
@@ -186,7 +184,11 @@ export function buildIngredientAvailability({
       }
       const recommendation = recommendations.find((entry) => entry.item_id === item.item_id && entry.branch_id === branch.branch_id);
       const suggested = recommendation && options.find((option) => option.product_id === recommendation.product_id);
-      const chosen = selected ?? suggested ?? (requireRecommendation ? undefined : options[0]);
+      // La recomendación de la IA tiene prioridad. Si queda parcial, usamos la
+      // mejor opción que el inventario SQL ya ordenó por preferencias,
+      // coincidencia exacta, historial y precio. Una omisión del modelo no debe
+      // eliminar ingredientes ni rutas válidas.
+      const chosen = selected ?? suggested ?? options[0];
       if (!chosen) {
         missing.push(item.name);
         continue;

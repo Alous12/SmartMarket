@@ -723,134 +723,174 @@ class _RequestField extends ConsumerWidget {
       borderRadius: radius,
       borderSide: const BorderSide(color: Color(0xFFDDE1D8), width: 1.5),
     );
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.end,
+    final voice = ref.watch(voiceServiceProvider);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Expanded(
-          child: TextField(
-            controller: controller,
-            minLines: 1,
-            maxLines: 4,
-            keyboardType: TextInputType.multiline,
-            textCapitalization: TextCapitalization.sentences,
-            style: const TextStyle(color: AppTheme.ink, fontSize: 17),
-            decoration: InputDecoration(
-              hintText: admin
-                  ? 'Pregunta lo que quieras sobre tu sucursal…'
-                  : 'Escribe un plato o un producto…',
-              hintStyle: const TextStyle(color: AppTheme.muted, fontSize: 17),
-              filled: true,
-              fillColor: Colors.white,
-              constraints: const BoxConstraints(minHeight: 60),
-              contentPadding: const EdgeInsets.symmetric(
-                horizontal: 18,
-                vertical: 18,
-              ),
-              border: border,
-              enabledBorder: border,
-              focusedBorder: border.copyWith(
-                borderSide: const BorderSide(color: AppTheme.green, width: 2),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Expanded(
+              child: TextField(
+                controller: controller,
+                minLines: 1,
+                maxLines: 4,
+                keyboardType: TextInputType.multiline,
+                textCapitalization: TextCapitalization.sentences,
+                style: const TextStyle(color: AppTheme.ink, fontSize: 17),
+                decoration: InputDecoration(
+                  hintText: admin
+                      ? 'Pregunta lo que quieras sobre tu sucursal…'
+                      : 'Escribe un plato o un producto…',
+                  hintStyle: const TextStyle(
+                    color: AppTheme.muted,
+                    fontSize: 17,
+                  ),
+                  filled: true,
+                  fillColor: Colors.white,
+                  constraints: const BoxConstraints(minHeight: 60),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                    vertical: 18,
+                  ),
+                  border: border,
+                  enabledBorder: border,
+                  focusedBorder: border.copyWith(
+                    borderSide: const BorderSide(
+                      color: AppTheme.green,
+                      width: 2,
+                    ),
+                  ),
+                ),
               ),
             ),
-          ),
-        ),
-        const SizedBox(width: 12),
-        ListenableBuilder(
-          listenable: ref.watch(voiceServiceProvider),
-          builder: (context, _) {
-            final voice = ref.read(voiceServiceProvider);
-            return Tooltip(
-              message: voice.isListening
-                  ? 'Detener dictado'
-                  : 'Dictar consulta',
+            const SizedBox(width: 12),
+            ListenableBuilder(
+              listenable: ref.watch(voiceServiceProvider),
+              builder: (context, _) {
+                final voice = ref.read(voiceServiceProvider);
+                return Tooltip(
+                  message: voice.isListening
+                      ? 'Detener dictado'
+                      : 'Dictar consulta',
+                  child: Semantics(
+                    button: true,
+                    toggled: voice.isListening,
+                    label: voice.isListening
+                        ? 'Detener dictado por voz'
+                        : 'Dictar consulta por voz',
+                    child: IconButton.filledTonal(
+                      onPressed: sending
+                          ? null
+                          : () async {
+                              await voice.toggleListening(
+                                (text) {
+                                  controller.value = TextEditingValue(
+                                    text: text,
+                                    selection: TextSelection.collapsed(
+                                      offset: text.length,
+                                    ),
+                                  );
+                                },
+                                onFinalText: (text) {
+                                  if (context.mounted &&
+                                      text.trim().isNotEmpty) {
+                                    onSend();
+                                  }
+                                },
+                              );
+                              if (context.mounted && voice.error != null) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(content: Text(voice.error!)),
+                                );
+                              }
+                            },
+                      style: IconButton.styleFrom(
+                        minimumSize: const Size(60, 60),
+                        backgroundColor: voice.isListening
+                            ? AppTheme.danger.withValues(alpha: 0.12)
+                            : AppTheme.tint,
+                        foregroundColor: voice.isListening
+                            ? AppTheme.danger
+                            : AppTheme.green,
+                        shape: RoundedRectangleBorder(borderRadius: radius),
+                      ),
+                      icon: Icon(
+                        voice.isListening
+                            ? Icons.mic_rounded
+                            : Icons.mic_none_rounded,
+                        size: 27,
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+            const SizedBox(width: 12),
+            Tooltip(
+              message: 'Enviar',
               child: Semantics(
                 button: true,
-                toggled: voice.isListening,
-                label: voice.isListening
-                    ? 'Detener dictado por voz'
-                    : 'Dictar consulta por voz',
-                child: IconButton.filledTonal(
-                  onPressed: sending
-                      ? null
-                      : () async {
-                          await voice.toggleListening((text) {
-                            controller.value = TextEditingValue(
-                              text: text,
-                              selection: TextSelection.collapsed(
-                                offset: text.length,
-                              ),
-                            );
-                          });
-                          if (context.mounted && voice.error != null) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(content: Text(voice.error!)),
-                            );
-                          }
-                        },
-                  style: IconButton.styleFrom(
-                    minimumSize: const Size(60, 60),
-                    backgroundColor: voice.isListening
-                        ? AppTheme.danger.withValues(alpha: 0.12)
-                        : AppTheme.tint,
-                    foregroundColor: voice.isListening
-                        ? AppTheme.danger
+                enabled: !sending,
+                label: 'Enviar',
+                child: AnimatedContainer(
+                  duration: AppTheme.motion(context, AppTheme.fast),
+                  decoration: BoxDecoration(
+                    color: sending
+                        ? AppTheme.track
+                        : admin
+                        ? AppTheme.night
                         : AppTheme.green,
-                    shape: RoundedRectangleBorder(borderRadius: radius),
+                    borderRadius: radius,
                   ),
-                  icon: Icon(
-                    voice.isListening
-                        ? Icons.mic_rounded
-                        : Icons.mic_none_rounded,
-                    size: 27,
+                  child: Material(
+                    color: Colors.transparent,
+                    child: InkWell(
+                      borderRadius: radius,
+                      onTap: sending ? null : onSend,
+                      child: SizedBox(
+                        width: 60,
+                        height: 60,
+                        child: sending
+                            ? const Padding(
+                                padding: EdgeInsets.all(18),
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2.5,
+                                  color: AppTheme.green,
+                                ),
+                              )
+                            : const Icon(
+                                Icons.arrow_forward_rounded,
+                                color: Colors.white,
+                                size: 26,
+                              ),
+                      ),
+                    ),
                   ),
+                ),
+              ),
+            ),
+          ],
+        ),
+        ListenableBuilder(
+          listenable: voice,
+          builder: (context, _) {
+            final message =
+                voice.error ??
+                (voice.isListening ? 'Escuchando… habla ahora.' : null);
+            if (message == null) return const SizedBox.shrink();
+            return Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(
+                message,
+                style: TextStyle(
+                  color: voice.error == null ? AppTheme.green : AppTheme.danger,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
             );
           },
-        ),
-        const SizedBox(width: 12),
-        Tooltip(
-          message: 'Enviar',
-          child: Semantics(
-            button: true,
-            enabled: !sending,
-            label: 'Enviar',
-            child: AnimatedContainer(
-              duration: AppTheme.motion(context, AppTheme.fast),
-              decoration: BoxDecoration(
-                color: sending
-                    ? AppTheme.track
-                    : admin
-                    ? AppTheme.night
-                    : AppTheme.green,
-                borderRadius: radius,
-              ),
-              child: Material(
-                color: Colors.transparent,
-                child: InkWell(
-                  borderRadius: radius,
-                  onTap: sending ? null : onSend,
-                  child: SizedBox(
-                    width: 60,
-                    height: 60,
-                    child: sending
-                        ? const Padding(
-                            padding: EdgeInsets.all(18),
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2.5,
-                              color: AppTheme.green,
-                            ),
-                          )
-                        : const Icon(
-                            Icons.arrow_forward_rounded,
-                            color: Colors.white,
-                            size: 26,
-                          ),
-                  ),
-                ),
-              ),
-            ),
-          ),
         ),
       ],
     );

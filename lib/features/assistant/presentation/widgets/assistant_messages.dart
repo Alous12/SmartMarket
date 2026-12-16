@@ -213,22 +213,73 @@ class AssistantReply extends StatelessWidget {
 }
 
 String _spokenResponse(AssistantChatEntry entry, int? currentBranchId) {
+  final payload = _spokenResponsePayload(entry, currentBranchId);
+  final message = payload['message'];
+  if (message is String) return message;
+
+  final ingredients = (payload['ingredients'] as List<Object?>)
+      .cast<String>();
+  final products = (payload['products'] as List<Object?>)
+      .cast<Map<String, Object?>>();
+  final missing = (payload['missing'] as List<Object?>).cast<String>();
+  final recipe = payload['recipe'] as String?;
+  final branch = payload['branch'] as String?;
+  final availability = payload['availability'] as String?;
+
+  return [
+    if (recipe != null) 'Receta: $recipe.',
+    if (branch != null)
+      'Elegí $branch, con ${products.length} productos.',
+    if (products.isNotEmpty)
+      'Productos: ${products.map((product) {
+        final substitute = product['substitute'] as bool;
+        return '${product['ingredient']}: ${product['name']}'
+            '${substitute ? ' como reemplazo' : ''}';
+      }).join('; ')}.',
+    if (missing.isNotEmpty) 'Sin seleccionar: ${missing.join(', ')}.',
+    if (ingredients.isNotEmpty) 'Ingredientes: ${ingredients.join(', ')}.',
+    if (availability != null) availability,
+  ].join(' ');
+}
+
+Map<String, Object?> _spokenResponsePayload(
+  AssistantChatEntry entry,
+  int? currentBranchId,
+) {
   final request = entry.request;
   if (request.message case final message? when message.trim().isNotEmpty) {
-    return message;
+    return {'message': message};
   }
   if (request.status == AssistantRequestStatus.completed) {
-    final ingredients = request.ingredients.map((item) => item.name).join(', ');
     final availability = entry.availability;
-    return [
-      if (request.recipeName != null) 'Receta: ${request.recipeName}.',
-      if (ingredients.isNotEmpty) 'Ingredientes: $ingredients.',
-      if (availability != null) availability.summaryFor(currentBranchId),
-    ].join(' ');
+    final route = availability?.routes.firstOrNull;
+    return {
+      'recipe': request.recipeName,
+      'ingredients': [
+        if (route == null)
+          ...request.ingredients.map((ingredient) => ingredient.name),
+      ],
+      'availability': route == null
+          ? availability?.summaryFor(currentBranchId)
+          : null,
+      'branch': route?.branchName,
+      'products': [
+        if (route != null)
+          for (final stop in route.stops)
+            {
+              'ingredient': stop.ingredientName,
+              'name': stop.productName,
+              'substitute': stop.isSubstitute,
+            },
+      ],
+      'missing': route?.missing ?? <String>[],
+    };
   }
-  return request.status == AssistantRequestStatus.rejected
-      ? 'No pude procesar esta petición.'
-      : 'Ocurrió un error al procesar esta petición.';
+  return {
+    'message': request.status == AssistantRequestStatus.rejected
+        ? 'No pude procesar esta petición.'
+        : 'Ocurrió un error al procesar esta petición.',
+  };
 }
 
 /// Cuadro lima con destellos: identidad del asistente.
@@ -651,6 +702,10 @@ class _AvailabilitySummary extends StatelessWidget {
             text: availability.summaryFor(currentBranchId),
             positive: availability.hasFullRoute,
           ),
+          if (options.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            _AssistantDecisionSummary(route: options.first),
+          ],
           if (nowhere.isNotEmpty) ...[
             const SizedBox(height: 12),
             _MissingProducts(items: nowhere),
@@ -782,6 +837,10 @@ class _ProductPlannerState extends State<_ProductPlanner> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (route != null) ...[
+          _AssistantDecisionSummary(route: route),
+          const SizedBox(height: 12),
+        ],
         if (branchId != null)
           _SuggestedBranch(
             name: branches[branchId]!,
@@ -865,6 +924,58 @@ class _ProductPlannerState extends State<_ProductPlanner> {
             ),
           ),
       ],
+    );
+  }
+}
+
+class _AssistantDecisionSummary extends StatelessWidget {
+  const _AssistantDecisionSummary({required this.route});
+
+  final ShoppingRoute route;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: AppTheme.tint,
+        borderRadius: BorderRadius.circular(AppTheme.radiusS),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Elección del asistente: ${route.branchName}',
+            style: const TextStyle(
+              color: AppTheme.ink,
+              fontSize: 16,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            '${route.stops.length} productos seleccionados; la ruta está lista.',
+            style: const TextStyle(color: AppTheme.muted, fontSize: 14),
+          ),
+          const SizedBox(height: 8),
+          for (final stop in route.stops)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 3),
+              child: Text(
+                '• ${stop.ingredientName} → ${stop.productName}'
+                '${stop.isSubstitute ? ' (reemplazo)' : ''}',
+                style: const TextStyle(color: AppTheme.ink, fontSize: 14),
+              ),
+            ),
+          if (route.missing.isNotEmpty) ...[
+            const SizedBox(height: 4),
+            Text(
+              'No encontrados: ${route.missing.join(', ')}',
+              style: const TextStyle(color: AppTheme.muted, fontSize: 14),
+            ),
+          ],
+        ],
+      ),
     );
   }
 }

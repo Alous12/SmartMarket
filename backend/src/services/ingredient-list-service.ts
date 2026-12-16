@@ -144,7 +144,6 @@ export async function getIngredientAvailability(
     substitutions,
     choices,
     recommendations,
-    requireRecommendation: request.recommendations_ready,
     ...profile,
   });
   await shoppingListRepository.saveAvailability(items);
