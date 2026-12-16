@@ -231,15 +231,47 @@ String _spokenResponse(AssistantChatEntry entry, int? currentBranchId) {
     if (branch != null)
       'Elegí $branch, con ${products.length} productos.',
     if (products.isNotEmpty)
-      'Productos: ${products.map((product) {
-        final substitute = product['substitute'] as bool;
-        return '${product['ingredient']}: ${product['name']}'
-            '${substitute ? ' como reemplazo' : ''}';
-      }).join('; ')}.',
+      'Productos: ${products.map(_spokenProduct).join('; ')}.',
     if (missing.isNotEmpty) 'Sin seleccionar: ${missing.join(', ')}.',
     if (ingredients.isNotEmpty) 'Ingredientes: ${ingredients.join(', ')}.',
     if (availability != null) availability,
   ].join(' ');
+}
+
+String _spokenProduct(Map<String, Object?> product) {
+  final ingredient = product['ingredient'] as String;
+  final name = product['name'] as String;
+  final spokenName = _comparableProductName(ingredient) ==
+          _comparableProductName(name)
+      ? name
+      : '$ingredient: $name';
+  return '$spokenName${product['substitute'] == true ? ' como reemplazo' : ''}';
+}
+
+String _comparableProductName(String value) {
+  final normalized = value
+      .toLowerCase()
+      .replaceAll(RegExp(r'[áàäâ]'), 'a')
+      .replaceAll(RegExp(r'[éèëê]'), 'e')
+      .replaceAll(RegExp(r'[íìïî]'), 'i')
+      .replaceAll(RegExp(r'[óòöô]'), 'o')
+      .replaceAll(RegExp(r'[úùüû]'), 'u')
+      .replaceAll('ñ', 'n')
+      .replaceAll(RegExp(r'[^a-z0-9\s]'), ' ')
+      .trim()
+      .replaceAll(RegExp(r'\s+'), ' ');
+  const vowels = 'aeiou';
+  return normalized
+      .split(' ')
+      .map((word) {
+        if (word.length > 2 &&
+            word.endsWith('s') &&
+            vowels.contains(word[word.length - 2])) {
+          return word.substring(0, word.length - 1);
+        }
+        return word;
+      })
+      .join(' ');
 }
 
 Map<String, Object?> _spokenResponsePayload(
