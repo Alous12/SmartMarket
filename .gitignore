@@ -68,3 +68,12 @@ app.*.map.json
 /android/app/release
 # Widget Preview related
 .widget_preview/
+
+# Video de demo, narración y scripts de grabación (no son parte de la app)
+/_demo_video/
+*.mp4
+*.webm
+*.mov
+*.mp3
+*.wav
+.thumbnails/
