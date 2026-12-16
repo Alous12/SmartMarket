@@ -53,6 +53,11 @@ void main() {
     expect(instruction.icon, Icons.turn_right);
   });
 
+  test('la misma maniobra conserva su clave aunque cambie la distancia', () {
+    expect(at(2).speechKey, at(3).speechKey);
+    expect(at(3).speechKey, isNot(at(11).speechKey));
+  });
+
   test('después del giro dice cuánto falta para la parada', () {
     expect(at(11).title, 'Sigue recto 5 m');
   });

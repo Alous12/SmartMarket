@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/providers/store_providers.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../core/voice/voice_provider.dart';
+import '../../../../core/voice/voice_service.dart';
 import '../../../../core/widgets/empty_or_error_state.dart';
 import '../../../assistant/domain/entities/recipe_availability.dart';
 import '../../../auth/data/auth_api.dart' show AuthSession;
@@ -50,6 +52,9 @@ class _SupermarketScreenState extends ConsumerState<SupermarketScreen> {
   bool _topView = false;
   bool _exitDialogOpen = false;
   bool _changingStore = false;
+  bool _voiceGuidanceEnabled = true;
+  String? _lastSpokenInstruction;
+  late final VoiceService _voice;
 
   /// False si el usuario eligió ver solo la ruta, sin seguir sus pasos.
   bool _tracking = true;
@@ -78,6 +83,7 @@ class _SupermarketScreenState extends ConsumerState<SupermarketScreen> {
   @override
   void initState() {
     super.initState();
+    _voice = ref.read(voiceServiceProvider);
     _edit = StoreEditController(
       ref: ref,
       viewport: () => _viewport,
@@ -162,6 +168,9 @@ class _SupermarketScreenState extends ConsumerState<SupermarketScreen> {
 
   @override
   void dispose() {
+    if (_voice.utteranceId == 'route-guidance') {
+      _voice.stop();
+    }
     _motion.dispose();
     _edit.dispose();
     _metrics.dispose();
@@ -476,6 +485,10 @@ class _SupermarketScreenState extends ConsumerState<SupermarketScreen> {
   }
 
   void _clearRoute() {
+    if (ref.read(voiceServiceProvider).utteranceId == 'route-guidance') {
+      ref.read(voiceServiceProvider).stop();
+    }
+    _lastSpokenInstruction = null;
     _activeRoute = null;
     _tracking = true;
     _pickedUp.clear();
@@ -501,6 +514,37 @@ class _SupermarketScreenState extends ConsumerState<SupermarketScreen> {
   void _recenter() {
     ref.read(navigationSessionProvider.notifier).recenter();
     _toast('Listo: ahora miras hacia donde sigue la ruta.');
+  }
+
+  void _toggleVoiceGuidance() {
+    setState(() {
+      _voiceGuidanceEnabled = !_voiceGuidanceEnabled;
+      _lastSpokenInstruction = null;
+    });
+    if (!_voiceGuidanceEnabled &&
+        ref.read(voiceServiceProvider).utteranceId == 'route-guidance') {
+      ref.read(voiceServiceProvider).stop();
+    }
+    _toast(
+      _voiceGuidanceEnabled
+          ? 'Indicaciones por voz activadas.'
+          : 'Indicaciones por voz desactivadas.',
+    );
+  }
+
+  void _announceInstruction(RouteInstruction instruction, bool active) {
+    final key = instruction.speechKey;
+    if (!active || key == null || key == _lastSpokenInstruction) return;
+    _lastSpokenInstruction = key;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_voiceGuidanceEnabled) return;
+      ref
+          .read(voiceServiceProvider)
+          .speak(
+            '${instruction.title}. ${instruction.subtitle}.',
+            id: 'route-guidance',
+          );
+    });
   }
 
   /// Saludo con el nombre (sin apellido) de quien inició sesión.
@@ -652,6 +696,10 @@ class _SupermarketScreenState extends ConsumerState<SupermarketScreen> {
     final locked = ref.watch(lockedStoreProvider) != null;
     final navigating = routePlan != null && !_edit.editing;
     final finished = navigating && session.current == null && stops.isNotEmpty;
+    _announceInstruction(
+      instruction,
+      navigating && _tracking && _voiceGuidanceEnabled,
+    );
 
     final Widget top;
     if (_edit.editing) {
@@ -901,6 +949,19 @@ class _SupermarketScreenState extends ConsumerState<SupermarketScreen> {
                                   ),
                                 ),
                                 if (navigating) ...[
+                                  const SizedBox(height: 14),
+                                  MapButton(
+                                    tooltip: _voiceGuidanceEnabled
+                                        ? 'Silenciar indicaciones'
+                                        : 'Activar indicaciones por voz',
+                                    onPressed: _toggleVoiceGuidance,
+                                    child: Icon(
+                                      _voiceGuidanceEnabled
+                                          ? Icons.volume_up_rounded
+                                          : Icons.volume_off_rounded,
+                                      color: AppTheme.ink,
+                                    ),
+                                  ),
                                   const SizedBox(height: 14),
                                   MapButton(
                                     tooltip: 'Alinear con la ruta',

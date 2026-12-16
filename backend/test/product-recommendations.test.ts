@@ -36,7 +36,7 @@ test('maps valid indices to candidate IDs and rejects invalid or duplicate selec
   assert.throws(() => parseRecommendationIndices({}, candidates), AiServiceError);
 });
 
-test('sends grouped candidates and retries invalid recommendations for both providers', async () => {
+test('sends grouped candidates and retries invalid Gemini recommendations', async () => {
   const item: IngredientAvailabilityItem = {
     item_id: 1,
     ingredient_id: 10,
@@ -108,14 +108,12 @@ test('sends grouped candidates and retries invalid recommendations for both prov
       ],
     );
     process.env.GEMINI_API_KEY = 'test-key';
-    for (const model of [{ id: 'ollama:local:test', label: 'Ollama' }, { id: 'gemini', label: 'Gemini' }]) {
-      calls = 0;
-      assert.deepEqual(await run(model), [{ item_id: 1, branch_id: 2, product_id: 3 }]);
-      assert.equal(calls, 2);
-    }
+    calls = 0;
+    assert.deepEqual(await run({ id: 'gemini', label: 'Gemini' }), [{ item_id: 1, branch_id: 2, product_id: 3 }]);
+    assert.equal(calls, 2);
     calls = 0;
     alwaysInvalid = true;
-    await assert.rejects(run({ id: 'ollama:local:test', label: 'Ollama' }),
+    await assert.rejects(run({ id: 'gemini', label: 'Gemini' }),
       (error: unknown) => error instanceof AiServiceError && /recomendaciones inválidas/.test(error.userMessage));
     assert.equal(calls, 2);
   } finally {

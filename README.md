@@ -276,30 +276,20 @@ El historial permite repetir una receta sin consultar a la IA: se vuelve a
 comparar su lista guardada con el inventario actual. El chat, en cambio, vive en
 la memoria de la app y se borra al cerrar sesión.
 
-#### Análisis con IA (Gemini y Ollama)
+#### Análisis con IA (Gemini)
 
 Configura `GEMINI_API_KEY` en `backend/.env` (clave gratuita en
 [Google AI Studio](https://aistudio.google.com/apikey)); `GEMINI_MODEL` es
 opcional y por defecto usa `gemini-3.5-flash-lite`. La clave solo vive en el
-backend: la app nunca la recibe. Para habilitar Ollama, inicia el servicio en
-la computadora que ejecuta Express y configura, por ejemplo:
+backend: la app nunca la recibe. La configuración mínima es:
 
 ```dotenv
 AI_PROVIDER=gemini
-OLLAMA_BASE_URL=http://127.0.0.1:11434
-OLLAMA_MODEL=gemma4:12b
-OLLAMA_MODELS=
 ```
 
-El nombre debe corresponder al modelo instalado (`ollama list`). Reinicia el
-backend después de modificar su configuración. `AI_PROVIDER` puede ser
-`gemini`, `ollama` (usa `OLLAMA_MODEL`) u `ollama:<nombre>` para un modelo
-configurado. `OLLAMA_MODELS` permite agregar modelos locales separados por
-comas, después de descargarlos; por ejemplo, `OLLAMA_MODELS=qwen3:4b`.
-La app permite elegir entre los modelos configurados para cada petición.
-La URL se configura únicamente en el servidor y no debe
-exponerse a Internet. No hay cambio automático de proveedor al agotar la
-cuota: el usuario puede seleccionar el otro y volver a intentar.
+Reinicia el backend después de modificar su configuración. La capa
+`AiProvider` y su registro de adaptadores se mantienen genéricos para añadir
+otros proveedores en el futuro sin cambiar los servicios del asistente.
 
 El `POST` responde de inmediato con `status: PROCESSING` y el backend analiza la
 petición en segundo plano (`backend/src/services/ai/`):
@@ -310,10 +300,7 @@ petición en segundo plano (`backend/src/services/ai/`):
 3. Si es una receta, se guarda `recipe_name` y sus ingredientes se entregan a
    `generateIngredientList`, que los registra uno por uno en la sucursal de la
    petición; la petición queda `COMPLETED`.
-4. Si Gemini está saturado (503) se reintenta hasta dos veces. Ollama dispone
-   de hasta 10 minutos para cargar y generar una respuesta compacta y no usa
-   razonamiento extendido; el tiempo real depende de la memoria y hardware de
-   la computadora.
+4. Si Gemini está saturado (503) se reintenta hasta dos veces.
 5. Ante cualquier otro error (sin clave, límite de la cuota gratuita, respuesta
    inválida) queda `FAILED` con un `response_message` para el usuario y el
    detalle técnico en el log del servidor.

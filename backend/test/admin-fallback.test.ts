@@ -7,22 +7,20 @@ const original = { ...process.env };
 
 beforeEach(() => {
   process.env.GEMINI_API_KEY = 'test-key';
-  process.env.OLLAMA_MODEL = 'local:test';
 });
 
 afterEach(() => {
-  for (const key of ['GEMINI_API_KEY', 'OLLAMA_MODEL']) {
+  for (const key of ['GEMINI_API_KEY']) {
     if (original[key] === undefined) delete process.env[key];
     else process.env[key] = original[key];
   }
 });
 
 test('el administrador prueba los demás modelos después del seleccionado', () => {
-  assert.deepEqual(adminFallbackModels({ id: 'ollama:local:test', label: 'Ollama' }), [
-    { id: 'ollama:local:test', label: 'Ollama' },
+  assert.deepEqual(adminFallbackModels({ id: 'gemini', label: 'Gemini' }), [
     {
       id: 'gemini',
-      label: `Gemini (${process.env.GEMINI_MODEL?.trim() || 'gemini-3.5-flash-lite'})`,
+      label: 'Gemini',
     },
   ]);
 });

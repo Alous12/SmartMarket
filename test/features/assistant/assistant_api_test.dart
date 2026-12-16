@@ -16,7 +16,7 @@ void main() {
           return http.Response(
             jsonEncode({
               'data': [
-                {'id': 'ollama:gemma4:12b', 'label': 'Ollama (gemma4:12b)'},
+                {'id': 'gemini', 'label': 'Gemini'},
               ],
             }),
             200,
@@ -24,7 +24,7 @@ void main() {
         }
         expect(jsonDecode(request.body), {
           'prompt': 'lasaña',
-          'model_id': 'ollama:gemma4:12b',
+          'model_id': 'gemini',
         });
         return http.Response(
           jsonEncode({
@@ -43,12 +43,12 @@ void main() {
       );
       expect(
         (await api.fetchModels(token: 'signed-token')).single.id,
-        'ollama:gemma4:12b',
+        'gemini',
       );
       await api.sendRequest(
         token: 'signed-token',
         prompt: 'lasaña',
-        modelId: 'ollama:gemma4:12b',
+        modelId: 'gemini',
       );
     });
 

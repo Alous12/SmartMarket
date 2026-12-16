@@ -37,7 +37,10 @@ class AssistantApi {
 
   final http.Client _client;
   final Uri _requestsUri;
-  static const _timeout = Duration(seconds: 10);
+  // Render puede necesitar varios segundos para reactivar el servicio gratuito.
+  // La generación y la selección de productos ocurren en estas peticiones, por
+  // lo que diez segundos era demasiado agresivo.
+  static const _timeout = Duration(seconds: 60);
 
   Future<List<AssistantModel>> fetchModels({required String token}) {
     final uri = _requestsUri.replace(

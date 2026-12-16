@@ -26,6 +26,10 @@
 	<string>$(PRODUCT_COPYRIGHT)</string>
 	<key>NSMainNibFile</key>
 	<string>MainMenu</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>SmartMarket usa el micrófono para convertir tus consultas al asistente en texto.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>SmartMarket usa el reconocimiento de voz para escribir las órdenes que dictas al asistente.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 </dict>

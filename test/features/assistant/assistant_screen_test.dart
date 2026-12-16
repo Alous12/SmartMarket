@@ -648,6 +648,12 @@ void main() {
         find.text('Existen todos los productos en este supermercado.'),
         findsOneWidget,
       );
+      expect(find.text('Elección del asistente: Piloto'), findsOneWidget);
+      expect(find.text('• Ingrediente 1 → Lasagna'), findsOneWidget);
+      expect(
+        find.text('3 productos seleccionados; la ruta está lista.'),
+        findsOneWidget,
+      );
       expect(find.text('Mostrar ruta'), findsOneWidget);
       expect(find.text('Masa para lasaña'), findsNothing);
     });
