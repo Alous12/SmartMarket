@@ -101,7 +101,7 @@ class _SmTextFieldState extends State<SmTextField> {
         ExcludeSemantics(
           child: Text(
             widget.label,
-            style: const TextStyle(
+            style: TextStyle(
               color: AppTheme.ink,
               fontSize: 15,
               fontWeight: FontWeight.w700,
@@ -141,16 +141,16 @@ class _SmTextFieldState extends State<SmTextField> {
               maxLength: widget.maxLength,
               textAlign: widget.textAlign,
               inputFormatters: widget.inputFormatters,
-              style: const TextStyle(fontSize: 17, color: AppTheme.ink),
+              style: TextStyle(fontSize: 17, color: AppTheme.ink),
               decoration: InputDecoration(
                 labelText: widget.label,
                 labelStyle: hidden,
                 floatingLabelStyle: hidden,
                 floatingLabelBehavior: FloatingLabelBehavior.always,
                 hintText: widget.hintText,
-                hintStyle: const TextStyle(color: AppTheme.muted, fontSize: 17),
+                hintStyle: TextStyle(color: AppTheme.muted, fontSize: 17),
                 errorText: widget.errorText,
-                errorStyle: const TextStyle(
+                errorStyle: TextStyle(
                   color: AppTheme.danger,
                   fontSize: 14,
                 ),
@@ -158,30 +158,30 @@ class _SmTextFieldState extends State<SmTextField> {
                 suffixIcon: widget.suffix,
                 prefixIcon: widget.prefix,
                 filled: true,
-                fillColor: Colors.white,
+                fillColor: AppTheme.surface,
                 isDense: false,
                 contentPadding: const EdgeInsets.fromLTRB(18, 17, 18, 17),
-                border: const _FieldBorder(
+                border: _FieldBorder(
                   borderRadius: _radius,
-                  borderSide: BorderSide(color: Color(0xFFDDE1D8), width: 1.5),
+                  borderSide: BorderSide(color: AppTheme.outline, width: 1.5),
                 ),
-                enabledBorder: const _FieldBorder(
+                enabledBorder: _FieldBorder(
                   borderRadius: _radius,
-                  borderSide: BorderSide(color: Color(0xFFDDE1D8), width: 1.5),
+                  borderSide: BorderSide(color: AppTheme.outline, width: 1.5),
                 ),
-                disabledBorder: const _FieldBorder(
+                disabledBorder: _FieldBorder(
                   borderRadius: _radius,
                   borderSide: BorderSide(color: AppTheme.border, width: 1.5),
                 ),
-                focusedBorder: const _FieldBorder(
+                focusedBorder: _FieldBorder(
                   borderRadius: _radius,
                   borderSide: BorderSide(color: AppTheme.green, width: 2),
                 ),
-                errorBorder: const _FieldBorder(
+                errorBorder: _FieldBorder(
                   borderRadius: _radius,
                   borderSide: BorderSide(color: AppTheme.danger, width: 2),
                 ),
-                focusedErrorBorder: const _FieldBorder(
+                focusedErrorBorder: _FieldBorder(
                   borderRadius: _radius,
                   borderSide: BorderSide(color: AppTheme.danger, width: 2),
                 ),

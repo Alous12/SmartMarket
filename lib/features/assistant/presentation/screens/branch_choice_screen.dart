@@ -62,7 +62,7 @@ class _BranchChoiceScreenState extends ConsumerState<BranchChoiceScreen> {
                   Expanded(
                     child: Semantics(
                       header: true,
-                      child: const Text(
+                      child: Text(
                         '¿Dónde compras hoy?',
                         style: TextStyle(
                           color: AppTheme.ink,
@@ -80,7 +80,7 @@ class _BranchChoiceScreenState extends ConsumerState<BranchChoiceScreen> {
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
                 children: [
-                  const Text(
+                  Text(
                     'Primero la que tiene más ingredientes exactos; luego la que cubre más con sustitutos.',
                     style: TextStyle(
                       color: AppTheme.muted,
@@ -149,7 +149,7 @@ class _RouteCard extends StatelessWidget {
       child: AnimatedContainer(
         duration: AppTheme.motion(context, AppTheme.fast),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppTheme.surface,
           borderRadius: radius,
           border: Border.all(
             color: selected ? AppTheme.green : AppTheme.border,
@@ -186,7 +186,7 @@ class _RouteCard extends StatelessWidget {
                                 child: const Text(
                                   'MEJOR OPCIÓN',
                                   style: TextStyle(
-                                    color: AppTheme.ink,
+                                    color: AppTheme.onLime,
                                     fontSize: 13,
                                     fontWeight: FontWeight.w800,
                                     letterSpacing: 0.8,
@@ -197,7 +197,7 @@ class _RouteCard extends StatelessWidget {
                             ],
                             Text(
                               route.branchName,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: AppTheme.ink,
                                 fontSize: 22,
                                 fontWeight: FontWeight.w800,
@@ -239,7 +239,7 @@ class _RouteCard extends StatelessWidget {
                     const SizedBox(height: 14),
                     Text(
                       '${missing.length == 1 ? 'Falta' : 'Faltan'}: ${missing.join(', ')}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppTheme.muted,
                         fontSize: 16,
                       ),
@@ -274,7 +274,7 @@ class _Stat extends StatelessWidget {
         children: [
           Text(
             value,
-            style: const TextStyle(
+            style: TextStyle(
               color: AppTheme.ink,
               fontSize: 22,
               fontWeight: FontWeight.w800,
@@ -282,7 +282,7 @@ class _Stat extends StatelessWidget {
           ),
           Text(
             label,
-            style: const TextStyle(color: AppTheme.muted, fontSize: 15),
+            style: TextStyle(color: AppTheme.muted, fontSize: 15),
           ),
         ],
       ),
@@ -303,9 +303,9 @@ class _Check extends StatelessWidget {
       height: 40,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: selected ? AppTheme.green : Colors.white,
+        color: selected ? AppTheme.greenFill : AppTheme.surface,
         border: Border.all(
-          color: selected ? AppTheme.green : const Color(0xFFDDE1D8),
+          color: selected ? AppTheme.green : AppTheme.outline,
           width: 2.5,
         ),
       ),

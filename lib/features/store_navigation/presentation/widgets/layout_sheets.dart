@@ -73,7 +73,7 @@ class _SheetHeader extends StatelessWidget {
       children: [
         Text(
           title,
-          style: const TextStyle(
+          style: TextStyle(
             color: AppTheme.ink,
             fontSize: 26,
             fontWeight: FontWeight.w800,
@@ -83,7 +83,7 @@ class _SheetHeader extends StatelessWidget {
         const SizedBox(height: 2),
         Row(
           children: [
-            const Icon(
+            Icon(
               Icons.location_on_outlined,
               size: 18,
               color: AppTheme.muted,
@@ -92,7 +92,7 @@ class _SheetHeader extends StatelessWidget {
             Expanded(
               child: Text(
                 place,
-                style: const TextStyle(color: AppTheme.muted, fontSize: 15),
+                style: TextStyle(color: AppTheme.muted, fontSize: 15),
               ),
             ),
           ],
@@ -217,7 +217,7 @@ class _FreeSlotActions extends StatelessWidget {
             child: Text(
               '$unplacedCount ${unplacedCount == 1 ? 'producto espera' : 'productos esperan'} '
               'en el inventario, sin estante.',
-              style: const TextStyle(color: AppTheme.muted, fontSize: 14),
+              style: TextStyle(color: AppTheme.muted, fontSize: 14),
             ),
           ),
         const SizedBox(height: 6),
@@ -257,7 +257,7 @@ class _Fact extends StatelessWidget {
         children: [
           Text(
             label,
-            style: const TextStyle(color: AppTheme.muted, fontSize: 13),
+            style: TextStyle(color: AppTheme.muted, fontSize: 13),
           ),
           const SizedBox(height: 2),
           Text(
@@ -325,12 +325,12 @@ class _ActionTile extends StatelessWidget {
                   ),
                   Text(
                     subtitle,
-                    style: const TextStyle(color: AppTheme.muted, fontSize: 14),
+                    style: TextStyle(color: AppTheme.muted, fontSize: 14),
                   ),
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right_rounded, color: AppTheme.muted),
+            Icon(Icons.chevron_right_rounded, color: AppTheme.muted),
           ],
         ),
       ),
@@ -468,7 +468,7 @@ class _InventoryPickerState extends State<_InventoryPicker> {
                                     'Elige «Todos» para moverlos de lugar.'
                               : 'No hay productos que coincidan.',
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: AppTheme.muted,
                             fontSize: 16,
                           ),
@@ -517,10 +517,10 @@ class _InventoryRow extends StatelessWidget {
     final stock = product.stock;
     final radius = BorderRadius.circular(AppTheme.radiusL);
     return Material(
-      color: Colors.white,
+      color: AppTheme.surface,
       shape: RoundedRectangleBorder(
         borderRadius: radius,
-        side: const BorderSide(color: AppTheme.border, width: 1.5),
+        side: BorderSide(color: AppTheme.border, width: 1.5),
       ),
       child: InkWell(
         borderRadius: radius,
@@ -535,7 +535,7 @@ class _InventoryRow extends StatelessWidget {
                   children: [
                     Text(
                       name,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppTheme.ink,
                         fontSize: 17,
                         fontWeight: FontWeight.w800,
@@ -548,7 +548,7 @@ class _InventoryRow extends StatelessWidget {
                         if (product.price != null) formatBs(product.price!),
                         if (stock != null) '${compactNumber(stock)} u.',
                       ].join(' · '),
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppTheme.muted,
                         fontSize: 14,
                       ),
@@ -562,7 +562,7 @@ class _InventoryRow extends StatelessWidget {
                           )
                         : Text(
                             place!,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: AppTheme.green,
                               fontSize: 14,
                               fontWeight: FontWeight.w700,
@@ -571,7 +571,7 @@ class _InventoryRow extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(Icons.chevron_right_rounded, color: AppTheme.muted),
+              Icon(Icons.chevron_right_rounded, color: AppTheme.muted),
             ],
           ),
         ),
@@ -608,7 +608,7 @@ Future<String?> showFreeSlotPicker(
           ),
           const SizedBox(height: 10),
           if (aisles.isEmpty)
-            const Padding(
+            Padding(
               padding: EdgeInsets.all(24),
               child: Text(
                 'No hay espacios libres. Envía un producto al inventario '
@@ -622,7 +622,7 @@ Future<String?> showFreeSlotPicker(
               padding: const EdgeInsets.fromLTRB(4, 14, 4, 6),
               child: Text(
                 aisle.label,
-                style: const TextStyle(
+                style: TextStyle(
                   color: AppTheme.ink,
                   fontSize: 18,
                   fontWeight: FontWeight.w800,
@@ -634,7 +634,7 @@ Future<String?> showFreeSlotPicker(
                 if (slot.isFree)
                   ListTile(
                     contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-                    leading: const Icon(
+                    leading: Icon(
                       Icons.add_box_outlined,
                       color: AppTheme.green,
                     ),

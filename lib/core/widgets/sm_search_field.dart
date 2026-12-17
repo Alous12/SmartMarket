@@ -21,7 +21,7 @@ class SmSearchField extends StatelessWidget {
   Widget build(BuildContext context) {
     final border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(AppTheme.radiusM),
-      borderSide: const BorderSide(color: AppTheme.border),
+      borderSide: BorderSide(color: AppTheme.border),
     );
     return SizedBox(
       height: 52,
@@ -30,17 +30,17 @@ class SmSearchField extends StatelessWidget {
         autofocus: autofocus,
         onChanged: onChanged,
         textInputAction: TextInputAction.search,
-        style: const TextStyle(fontSize: 16, color: AppTheme.ink),
+        style: TextStyle(fontSize: 16, color: AppTheme.ink),
         decoration: InputDecoration(
           hintText: hintText,
-          prefixIcon: const Icon(Icons.search, color: AppTheme.muted),
+          prefixIcon: Icon(Icons.search, color: AppTheme.muted),
           filled: true,
-          fillColor: Colors.white,
+          fillColor: AppTheme.surface,
           contentPadding: EdgeInsets.zero,
           border: border,
           enabledBorder: border,
           focusedBorder: border.copyWith(
-            borderSide: const BorderSide(color: AppTheme.green, width: 2),
+            borderSide: BorderSide(color: AppTheme.green, width: 2),
           ),
         ),
       ),

@@ -102,7 +102,7 @@ class _ShoppingListScreenState extends ConsumerState<ShoppingListScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Padding(
+            Padding(
               padding: EdgeInsets.fromLTRB(20, 0, 20, 8),
               child: Text(
                 'Elige el supermercado',
@@ -116,7 +116,7 @@ class _ShoppingListScreenState extends ConsumerState<ShoppingListScreen> {
             for (final route in availability.routes)
               ListTile(
                 contentPadding: const EdgeInsets.symmetric(horizontal: 20),
-                leading: const Icon(
+                leading: Icon(
                   Icons.storefront_outlined,
                   color: AppTheme.green,
                 ),
@@ -126,7 +126,7 @@ class _ShoppingListScreenState extends ConsumerState<ShoppingListScreen> {
                 ),
                 subtitle: Text('${route.exactCount} ingredientes exactos'),
                 trailing: route.branchId == _branchId
-                    ? const Icon(Icons.check_circle, color: AppTheme.green)
+                    ? Icon(Icons.check_circle, color: AppTheme.green)
                     : null,
                 onTap: () => Navigator.pop(context, route.branchId),
               ),
@@ -159,7 +159,7 @@ class _ShoppingListScreenState extends ConsumerState<ShoppingListScreen> {
         .firstOrNull;
     final availability = entry?.availability;
     if (entry == null || availability == null) {
-      return const Scaffold(
+      return Scaffold(
         body: Center(child: CircularProgressIndicator(color: AppTheme.green)),
       );
     }
@@ -196,7 +196,7 @@ class _ShoppingListScreenState extends ConsumerState<ShoppingListScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
+                        Text(
                           'Lista de compras',
                           style: TextStyle(
                             color: AppTheme.muted,
@@ -208,7 +208,7 @@ class _ShoppingListScreenState extends ConsumerState<ShoppingListScreen> {
                           entry.request.recipeName ?? 'Tu receta',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: AppTheme.ink,
                             fontSize: 26,
                             fontWeight: FontWeight.w800,
@@ -283,8 +283,8 @@ class _ShoppingListScreenState extends ConsumerState<ShoppingListScreen> {
               ),
             ),
             DecoratedBox(
-              decoration: const BoxDecoration(
-                color: Colors.white,
+              decoration: BoxDecoration(
+                color: AppTheme.surface,
                 border: Border(top: BorderSide(color: AppTheme.border)),
               ),
               child: Padding(
@@ -295,13 +295,13 @@ class _ShoppingListScreenState extends ConsumerState<ShoppingListScreen> {
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
+                        Text(
                           'Total estimado',
                           style: TextStyle(color: AppTheme.muted, fontSize: 15),
                         ),
                         Text(
                           formatBs(total),
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: AppTheme.ink,
                             fontSize: 26,
                             fontWeight: FontWeight.w800,
@@ -358,7 +358,7 @@ class _BranchSummary extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.fromLTRB(22, 18, 22, 22),
         decoration: BoxDecoration(
-          color: AppTheme.green,
+          color: AppTheme.greenFill,
           borderRadius: BorderRadius.circular(AppTheme.radiusXL),
         ),
         child: Column(
@@ -477,10 +477,10 @@ class _PlanRowCard extends StatelessWidget {
     final price = row.selected?.price;
     final radius = BorderRadius.circular(AppTheme.radiusL);
     return Material(
-      color: Colors.white,
+      color: AppTheme.surface,
       shape: RoundedRectangleBorder(
         borderRadius: radius,
-        side: const BorderSide(color: AppTheme.border, width: 1.5),
+        side: BorderSide(color: AppTheme.border, width: 1.5),
       ),
       child: InkWell(
         borderRadius: radius,
@@ -519,7 +519,7 @@ class _PlanRowCard extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       row.detail,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppTheme.muted,
                         fontSize: 15,
                       ),
@@ -530,14 +530,14 @@ class _PlanRowCard extends StatelessWidget {
               const SizedBox(width: 10),
               Text(
                 price == null ? '—' : formatBs(price),
-                style: const TextStyle(
+                style: TextStyle(
                   color: AppTheme.ink,
                   fontSize: 17,
                   fontWeight: FontWeight.w800,
                 ),
               ),
               const SizedBox(width: 4),
-              const Icon(Icons.chevron_right_rounded, color: AppTheme.muted),
+              Icon(Icons.chevron_right_rounded, color: AppTheme.muted),
             ],
           ),
         ),

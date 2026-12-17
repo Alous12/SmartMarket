@@ -59,9 +59,9 @@ class _SkeletonBoxState extends State<SkeletonBox>
               gradient: LinearGradient(
                 begin: Alignment.centerLeft,
                 end: Alignment.centerRight,
-                colors: const [
+                colors: [
                   AppTheme.track,
-                  Color(0xFFF2F4EF),
+                  AppTheme.isDark ? Color(0xFF3A4035) : Color(0xFFF2F4EF),
                   AppTheme.track,
                 ],
                 stops: [

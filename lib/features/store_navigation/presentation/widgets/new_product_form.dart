@@ -119,7 +119,7 @@ class _NewProductFormScreenState extends State<NewProductFormScreen> {
     padding: const EdgeInsets.only(bottom: 10),
     child: Text(
       text,
-      style: const TextStyle(
+      style: TextStyle(
         color: AppTheme.ink,
         fontSize: 15,
         fontWeight: FontWeight.w700,
@@ -147,7 +147,7 @@ class _NewProductFormScreenState extends State<NewProductFormScreen> {
                       onPressed: () => Navigator.pop(context),
                     ),
                     const SizedBox(width: 16),
-                    const Expanded(
+                    Expanded(
                       child: Text(
                         'Crear producto',
                         style: TextStyle(
@@ -192,7 +192,7 @@ class _NewProductFormScreenState extends State<NewProductFormScreen> {
                       ],
                     ),
                     if (_categoryMissing)
-                      const Padding(
+                      Padding(
                         padding: EdgeInsets.only(top: 8),
                         child: Text(
                           'Elige una categoría',
@@ -330,7 +330,7 @@ class _PlaceOption extends StatelessWidget {
       selected: selected,
       button: true,
       child: Material(
-        color: selected ? AppTheme.tint : Colors.white,
+        color: selected ? AppTheme.tint : AppTheme.surface,
         shape: RoundedRectangleBorder(
           borderRadius: radius,
           side: BorderSide(
@@ -364,7 +364,7 @@ class _PlaceOption extends StatelessWidget {
                       ),
                       Text(
                         subtitle,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppTheme.muted,
                           fontSize: 14,
                         ),

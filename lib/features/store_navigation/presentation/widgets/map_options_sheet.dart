@@ -92,7 +92,7 @@ class MapOptionsSheet extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             if (!storeLocked) ...[
-              const SectionLabel('Supermercado'),
+              SectionLabel('Supermercado'),
               const SizedBox(height: 10),
               StoreSegments(
                 store: store,
@@ -101,7 +101,7 @@ class MapOptionsSheet extends StatelessWidget {
               ),
               const SizedBox(height: 24),
             ],
-            const SectionLabel('Cámara'),
+            SectionLabel('Cámara'),
             const SizedBox(height: 10),
             Wrap(
               spacing: 8,
@@ -129,7 +129,7 @@ class MapOptionsSheet extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 24),
-            const SectionLabel('Mapa'),
+            SectionLabel('Mapa'),
             const SizedBox(height: 4),
             _SwitchRow(
               title: 'Un dedo desplaza el mapa',
@@ -157,7 +157,7 @@ class MapOptionsSheet extends StatelessWidget {
                 onTap: () => Navigator.pop(context, const PickRouteAction()),
               ),
             if (isAdmin) ...[
-              const SectionLabel('Administración'),
+              SectionLabel('Administración'),
               const SizedBox(height: 8),
               _ActionRow(
                 icon: Icons.edit_location_alt_outlined,
@@ -203,7 +203,7 @@ class _SwitchRow extends StatelessWidget {
       activeTrackColor: AppTheme.green,
       title: Text(
         title,
-        style: const TextStyle(
+        style: TextStyle(
           color: AppTheme.ink,
           fontSize: 15,
           fontWeight: FontWeight.w600,
@@ -213,7 +213,7 @@ class _SwitchRow extends StatelessWidget {
           ? null
           : Text(
               subtitle!,
-              style: const TextStyle(color: AppTheme.muted, fontSize: 13),
+              style: TextStyle(color: AppTheme.muted, fontSize: 13),
             ),
       value: value,
       onChanged: (_) => onChanged(),
@@ -255,14 +255,14 @@ class _ActionRow extends StatelessWidget {
             Expanded(
               child: Text(
                 title,
-                style: const TextStyle(
+                style: TextStyle(
                   color: AppTheme.ink,
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
                 ),
               ),
             ),
-            const Icon(Icons.chevron_right, color: AppTheme.muted),
+            Icon(Icons.chevron_right, color: AppTheme.muted),
           ],
         ),
       ),
@@ -284,8 +284,8 @@ class _ToolButton extends StatelessWidget {
       onPressed: onPressed,
       icon: Icon(icon, color: AppTheme.ink),
       style: IconButton.styleFrom(
-        backgroundColor: Colors.white,
-        side: const BorderSide(color: AppTheme.border),
+        backgroundColor: AppTheme.surface,
+        side: BorderSide(color: AppTheme.border),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppTheme.radiusS),
         ),

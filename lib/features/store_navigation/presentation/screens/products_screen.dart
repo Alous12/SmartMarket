@@ -122,7 +122,7 @@ class ProductsScreen extends ConsumerWidget {
               padding: const EdgeInsets.fromLTRB(18, 20, 18, 16),
               child: Semantics(
                 header: true,
-                child: const Text(
+                child: Text(
                   'Productos',
                   style: TextStyle(
                     color: AppTheme.ink,

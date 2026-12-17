@@ -46,7 +46,7 @@ class _RecipeHistory extends ConsumerWidget {
             style: Theme.of(context).textTheme.headlineSmall,
           ),
         ),
-        const Padding(
+        Padding(
           padding: EdgeInsets.fromLTRB(20, 0, 20, 16),
           child: Text(
             'Repite una ruta sin volver a consultar a la IA.',
@@ -110,7 +110,7 @@ class _HistoryTile extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppTheme.surface,
         border: Border.all(color: AppTheme.border),
         borderRadius: BorderRadius.circular(AppTheme.radiusL),
       ),
@@ -123,7 +123,7 @@ class _HistoryTile extends StatelessWidget {
               color: AppTheme.tint,
               borderRadius: BorderRadius.circular(AppTheme.radiusS),
             ),
-            child: const Icon(Icons.restaurant_menu, color: AppTheme.green),
+            child: Icon(Icons.restaurant_menu, color: AppTheme.green),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -132,7 +132,7 @@ class _HistoryTile extends StatelessWidget {
               children: [
                 Text(
                   entry.recipeName,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppTheme.ink,
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
@@ -142,7 +142,7 @@ class _HistoryTile extends StatelessWidget {
                 Text(
                   '$count ${count == 1 ? 'ingrediente' : 'ingredientes'} · '
                   '${_date(entry.createdAt)}',
-                  style: const TextStyle(color: AppTheme.muted, fontSize: 13),
+                  style: TextStyle(color: AppTheme.muted, fontSize: 13),
                 ),
               ],
             ),

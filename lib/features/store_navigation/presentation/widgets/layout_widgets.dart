@@ -147,6 +147,8 @@ class _PlanGeometry {
 }
 
 class _PlanPainter extends CustomPainter {
+  final bool dark = AppTheme.isDark;
+
   _PlanPainter({
     required this.geometry,
     required this.selectedAisle,
@@ -307,7 +309,7 @@ class _PlanPainter extends CustomPainter {
     }
     canvas.drawRRect(
       shape,
-      Paint()..color = selected ? AppTheme.green : Colors.white.withAlpha(235),
+      Paint()..color = selected ? AppTheme.greenFill : AppTheme.surface.withAlpha(235),
     );
     if (!selected) {
       canvas.drawRRect(
@@ -329,6 +331,7 @@ class _PlanPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _PlanPainter old) =>
+      old.dark != dark ||
       !identical(old.geometry.points, geometry.points) ||
       old.selectedAisle != selectedAisle ||
       old.focusedSlot != focusedSlot ||
@@ -421,7 +424,7 @@ class ShelfCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppTheme.surface,
         borderRadius: BorderRadius.circular(AppTheme.radiusL),
         border: Border.all(color: AppTheme.border, width: 1.5),
       ),
@@ -437,7 +440,7 @@ class ShelfCard extends StatelessWidget {
                   color: AppTheme.tint,
                   borderRadius: BorderRadius.circular(AppTheme.radiusS),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.shelves,
                   size: 20,
                   color: AppTheme.green,
@@ -447,7 +450,7 @@ class ShelfCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   shelfName(shelf.code),
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppTheme.ink,
                     fontSize: 17,
                     fontWeight: FontWeight.w800,
@@ -457,7 +460,7 @@ class ShelfCard extends StatelessWidget {
               Text(
                 '$count ${count == 1 ? 'espacio' : 'espacios'}'
                 '${free == 0 ? '' : ' · $free ${free == 1 ? 'libre' : 'libres'}'}',
-                style: const TextStyle(color: AppTheme.muted, fontSize: 14),
+                style: TextStyle(color: AppTheme.muted, fontSize: 14),
               ),
             ],
           ),
@@ -516,10 +519,10 @@ class SlotTile extends StatelessWidget {
     final stock = product?.stock;
     final (background, border) = switch (tone) {
       SlotTone.source => (AppTheme.warningTint, AppTheme.warning),
-      SlotTone.focused => (const Color(0xFFE4F3D6), AppTheme.green),
-      SlotTone.target => (Colors.white, AppTheme.green),
+      SlotTone.focused => (AppTheme.tint, AppTheme.green),
+      SlotTone.target => (AppTheme.surface, AppTheme.green),
       SlotTone.normal => (
-        product == null ? AppTheme.background : Colors.white,
+        product == null ? AppTheme.background : AppTheme.surface,
         AppTheme.border,
       ),
     };
@@ -597,7 +600,7 @@ class SlotTile extends StatelessWidget {
                         ].join(' · '),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppTheme.muted,
                           fontSize: 13,
                         ),
@@ -632,12 +635,12 @@ class _NumberBadge extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 6),
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: free ? Colors.white : AppTheme.tint,
+        color: free ? AppTheme.surface : AppTheme.tint,
         borderRadius: BorderRadius.circular(8),
       ),
       child: Text(
         '$number',
-        style: const TextStyle(
+        style: TextStyle(
           color: AppTheme.green,
           fontSize: 13,
           fontWeight: FontWeight.w800,
@@ -696,7 +699,7 @@ class PlacementBanner extends StatelessWidget {
         ),
         child: Row(
           children: [
-            const Icon(Icons.swap_horiz_rounded, color: AppTheme.warning),
+            Icon(Icons.swap_horiz_rounded, color: AppTheme.warning),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -704,7 +707,7 @@ class PlacementBanner extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppTheme.ink,
                       fontSize: 16,
                       fontWeight: FontWeight.w800,
@@ -712,7 +715,7 @@ class PlacementBanner extends StatelessWidget {
                   ),
                   Text(
                     subtitle,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppTheme.warning,
                       fontSize: 14,
                     ),

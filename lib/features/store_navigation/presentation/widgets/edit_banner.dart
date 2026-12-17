@@ -36,7 +36,7 @@ class EditBanner extends StatelessWidget {
               color: AppTheme.lime,
               borderRadius: BorderRadius.circular(AppTheme.radiusM),
             ),
-            child: const Icon(Icons.inventory_2_outlined, color: AppTheme.ink),
+            child: const Icon(Icons.inventory_2_outlined, color: AppTheme.onLime),
           ),
           const SizedBox(width: 16),
           Expanded(
@@ -161,11 +161,11 @@ class EditBanner extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: AppTheme.surface,
               borderRadius: BorderRadius.circular(999),
               boxShadow: AppTheme.cardShadow,
             ),
-            child: const Text(
+            child: Text(
               'Toca un espacio verde para dejarlo',
               style: TextStyle(
                 color: AppTheme.ink,

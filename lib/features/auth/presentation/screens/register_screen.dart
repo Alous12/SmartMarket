@@ -122,7 +122,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                           const SizedBox(height: 22),
                           Semantics(
                             header: true,
-                            child: const Text(
+                            child: Text(
                               'Crea tu cuenta',
                               style: TextStyle(
                                 color: AppTheme.ink,
@@ -133,7 +133,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                             ),
                           ),
                           const SizedBox(height: 6),
-                          const Text(
+                          Text(
                             'Regístrate para empezar a explorar SmartMarket.',
                             style: TextStyle(
                               color: AppTheme.muted,

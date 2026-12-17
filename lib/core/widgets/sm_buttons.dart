@@ -38,7 +38,7 @@ class SmSquareButton extends StatelessWidget {
               ? Colors.transparent
               : filled
               ? AppTheme.background
-              : Colors.white,
+              : AppTheme.surface,
           shape: RoundedRectangleBorder(
             borderRadius: radius,
             side: filled
@@ -128,13 +128,13 @@ class SmPrimaryButton extends StatelessWidget {
       child: AnimatedSwitcher(
         duration: AppTheme.motion(context, AppTheme.fast),
         child: loading
-            ? const SizedBox(
+            ? SizedBox(
                 key: ValueKey('loading'),
                 width: 24,
                 height: 24,
                 child: CircularProgressIndicator(
                   strokeWidth: 2.6,
-                  color: AppTheme.ink,
+                  color: dark ? Colors.white : AppTheme.onLime,
                 ),
               )
             : Row(
@@ -186,10 +186,10 @@ class PillChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final background = selected
-        ? (dark ? AppTheme.night : AppTheme.green)
+        ? (dark ? AppTheme.night : AppTheme.greenFill)
         : tinted
         ? AppTheme.tint
-        : Colors.white;
+        : AppTheme.surface;
     final foreground = selected
         ? Colors.white
         : tinted
@@ -198,7 +198,7 @@ class PillChip extends StatelessWidget {
     final shape = StadiumBorder(
       side: selected || tinted
           ? BorderSide.none
-          : const BorderSide(color: AppTheme.border, width: 1.5),
+          : BorderSide(color: AppTheme.border, width: 1.5),
     );
     return Semantics(
       button: true,

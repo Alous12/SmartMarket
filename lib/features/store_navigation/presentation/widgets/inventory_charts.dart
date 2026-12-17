@@ -54,7 +54,7 @@ class ChartCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 20),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppTheme.surface,
         borderRadius: BorderRadius.circular(AppTheme.radiusXL),
         border: Border.all(color: AppTheme.border, width: 1.5),
       ),
@@ -71,7 +71,7 @@ class ChartCard extends StatelessWidget {
                     color: AppTheme.lime,
                     borderRadius: BorderRadius.circular(AppTheme.radiusS),
                   ),
-                  child: Icon(icon, color: AppTheme.ink, size: 22),
+                  child: Icon(icon, color: AppTheme.onLime, size: 22),
                 ),
                 const SizedBox(width: 12),
               ],
@@ -81,7 +81,7 @@ class ChartCard extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppTheme.ink,
                         fontSize: 19,
                         fontWeight: FontWeight.w800,
@@ -89,7 +89,7 @@ class ChartCard extends StatelessWidget {
                     ),
                     Text(
                       subtitle,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppTheme.muted,
                         fontSize: 14,
                       ),
@@ -132,7 +132,7 @@ class _StockByCategoryChartState extends State<StockByCategoryChart> {
     final shown = rows.take(8).toList();
     final max = shown.fold<double>(1, (m, r) => math.max(m, r.$2));
     if (shown.isEmpty) {
-      return const Text(
+      return Text(
         'Sin datos de stock.',
         style: TextStyle(color: AppTheme.muted),
       );
@@ -211,7 +211,7 @@ class _StockByCategoryChartState extends State<StockByCategoryChart> {
                         child: Text(
                           compactNumber(value),
                           textAlign: TextAlign.end,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: AppTheme.ink,
                             fontSize: 14,
                             fontWeight: FontWeight.w800,
@@ -252,7 +252,7 @@ class _ValueByCategoryChartState extends State<ValueByCategoryChart> {
     );
     final total = rows.fold<double>(0, (sum, r) => sum + r.$2);
     if (total <= 0) {
-      return const Text(
+      return Text(
         'Sin datos de valor.',
         style: TextStyle(color: AppTheme.muted),
       );
@@ -297,11 +297,11 @@ class _ValueByCategoryChartState extends State<ValueByCategoryChart> {
                 children: [
                   Text(
                     selected == null ? 'Valor total' : selected.$1,
-                    style: const TextStyle(color: AppTheme.muted, fontSize: 13),
+                    style: TextStyle(color: AppTheme.muted, fontSize: 13),
                   ),
                   Text(
                     formatBs(selected?.$2 ?? total),
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppTheme.ink,
                       fontSize: 17,
                       fontWeight: FontWeight.w800,
@@ -347,7 +347,7 @@ class _ValueByCategoryChartState extends State<ValueByCategoryChart> {
                   ),
                   Text(
                     '${(value / total * 100).round()} %',
-                    style: const TextStyle(color: AppTheme.muted, fontSize: 14),
+                    style: TextStyle(color: AppTheme.muted, fontSize: 14),
                   ),
                   const SizedBox(width: 12),
                   SizedBox(
@@ -355,7 +355,7 @@ class _ValueByCategoryChartState extends State<ValueByCategoryChart> {
                     child: Text(
                       formatBs(value),
                       textAlign: TextAlign.end,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppTheme.ink,
                         fontSize: 14,
                         fontWeight: FontWeight.w800,
@@ -372,6 +372,8 @@ class _ValueByCategoryChartState extends State<ValueByCategoryChart> {
 }
 
 class _DonutPainter extends CustomPainter {
+  final bool dark = AppTheme.isDark;
+
   _DonutPainter({
     required this.slices,
     required this.total,
@@ -411,6 +413,7 @@ class _DonutPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_DonutPainter old) =>
+      old.dark != dark ||
       old.progress != progress ||
       old.selected != selected ||
       old.slices != slices;

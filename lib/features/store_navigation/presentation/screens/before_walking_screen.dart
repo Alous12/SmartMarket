@@ -35,7 +35,7 @@ class BeforeWalkingScreen extends StatelessWidget {
                     child: Text(
                       storeName,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppTheme.muted,
                         fontSize: 17,
                         fontWeight: FontWeight.w700,
@@ -56,7 +56,7 @@ class BeforeWalkingScreen extends StatelessWidget {
                     const SizedBox(height: 32),
                     Semantics(
                       header: true,
-                      child: const Text(
+                      child: Text(
                         'Párate en la entrada',
                         style: TextStyle(
                           color: AppTheme.ink,
@@ -67,7 +67,7 @@ class BeforeWalkingScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 10),
-                    const Text(
+                    Text(
                       'Desde ahí seguimos tus pasos para mover tu muñeco por el mapa.',
                       style: TextStyle(
                         color: AppTheme.muted,
@@ -97,7 +97,7 @@ class BeforeWalkingScreen extends StatelessWidget {
                               ),
                               child: Text(
                                 '${index + 1}',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   color: AppTheme.green,
                                   fontSize: 17,
                                   fontWeight: FontWeight.w800,
@@ -108,7 +108,7 @@ class BeforeWalkingScreen extends StatelessWidget {
                             Expanded(
                               child: Text(
                                 step,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   color: AppTheme.ink,
                                   fontSize: 18,
                                 ),
@@ -121,11 +121,11 @@ class BeforeWalkingScreen extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(18),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: AppTheme.surface,
                         borderRadius: BorderRadius.circular(AppTheme.radiusL),
                         border: Border.all(color: AppTheme.border, width: 1.5),
                       ),
-                      child: const Row(
+                      child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Icon(
@@ -186,7 +186,7 @@ class _EntranceIllustration extends StatelessWidget {
       child: Container(
         height: 212,
         decoration: BoxDecoration(
-          color: AppTheme.green,
+          color: AppTheme.greenFill,
           borderRadius: BorderRadius.circular(AppTheme.radiusXL),
         ),
         clipBehavior: Clip.antiAlias,
@@ -233,7 +233,7 @@ class _EntranceIllustration extends StatelessWidget {
                       child: Stack(
                         alignment: Alignment.center,
                         children: [
-                          Container(width: 1.5, color: AppTheme.green),
+                          Container(width: 1.5, color: AppTheme.greenFill),
                           const Positioned(top: 40, child: _Target()),
                         ],
                       ),
@@ -304,8 +304,8 @@ class _TargetState extends State<_Target> with SingleTickerProviderStateMixin {
         child: Container(
           width: 16,
           height: 16,
-          decoration: const BoxDecoration(
-            color: AppTheme.green,
+          decoration: BoxDecoration(
+            color: AppTheme.greenFill,
             shape: BoxShape.circle,
           ),
         ),

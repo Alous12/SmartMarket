@@ -581,16 +581,16 @@ class _SupermarketScreenState extends ConsumerState<SupermarketScreen> {
                   height: 72,
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: AppTheme.surface,
                     borderRadius: BorderRadius.circular(AppTheme.radiusL),
                   ),
-                  child: const CircularProgressIndicator(
+                  child: CircularProgressIndicator(
                     strokeWidth: 3,
                     color: AppTheme.green,
                   ),
                 ),
                 const SizedBox(height: 16),
-                const Text(
+                Text(
                   'Cargando el supermercado…',
                   style: TextStyle(
                     color: AppTheme.ink,
@@ -631,7 +631,7 @@ class _SupermarketScreenState extends ConsumerState<SupermarketScreen> {
                 tooltip: 'Volver al plano',
                 size: 48,
                 onPressed: () => Navigator.of(context).maybePop(),
-                child: const Icon(
+                child: Icon(
                   Icons.arrow_back_rounded,
                   size: 22,
                   color: AppTheme.ink,
@@ -646,7 +646,7 @@ class _SupermarketScreenState extends ConsumerState<SupermarketScreen> {
                   _welcome(ref.watch(authControllerProvider).asData?.value),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppTheme.ink,
                     fontSize: 20,
                     fontWeight: FontWeight.w800,
@@ -659,7 +659,7 @@ class _SupermarketScreenState extends ConsumerState<SupermarketScreen> {
               tooltip: 'Cerrar sesión',
               size: 48,
               onPressed: _logout,
-              child: const Icon(
+              child: Icon(
                 Icons.logout_rounded,
                 size: 22,
                 color: AppTheme.ink,
@@ -719,7 +719,7 @@ class _SupermarketScreenState extends ConsumerState<SupermarketScreen> {
               MapButton(
                 tooltip: 'Quitar ruta',
                 onPressed: _clearRoute,
-                child: const Icon(
+                child: Icon(
                   Icons.close_rounded,
                   size: 26,
                   color: AppTheme.ink,
@@ -922,7 +922,7 @@ class _SupermarketScreenState extends ConsumerState<SupermarketScreen> {
                                     child: Text(
                                       _topView ? '2D' : '3D',
                                       key: ValueKey(_topView),
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         color: AppTheme.ink,
                                         fontSize: 19,
                                         fontWeight: FontWeight.w800,
@@ -934,7 +934,7 @@ class _SupermarketScreenState extends ConsumerState<SupermarketScreen> {
                                 MapButton(
                                   tooltip: 'Centrar mapa',
                                   onPressed: () => _viewport?.resetView(),
-                                  child: const Icon(
+                                  child: Icon(
                                     Icons.my_location_rounded,
                                     color: AppTheme.ink,
                                   ),
@@ -943,7 +943,7 @@ class _SupermarketScreenState extends ConsumerState<SupermarketScreen> {
                                 MapButton(
                                   tooltip: 'Opciones del mapa',
                                   onPressed: () => _openMapOptions(model),
-                                  child: const Icon(
+                                  child: Icon(
                                     Icons.layers_outlined,
                                     color: AppTheme.ink,
                                   ),
@@ -966,7 +966,7 @@ class _SupermarketScreenState extends ConsumerState<SupermarketScreen> {
                                   MapButton(
                                     tooltip: 'Alinear con la ruta',
                                     onPressed: _recenter,
-                                    child: const Icon(
+                                    child: Icon(
                                       Icons.explore_outlined,
                                       color: AppTheme.ink,
                                     ),

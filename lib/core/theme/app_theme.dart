@@ -2,28 +2,47 @@ import 'package:flutter/material.dart';
 
 abstract final class AppTheme {
   // Paleta de los mockups de SmartMarket.
-  static const green = Color(0xFF2F5A27);
+  static Color get green => isDark ? const Color(0xFF9FD487) : const Color(0xFF2F5A27);
   static const lime = Color(0xFFA8DD84);
-  static const background = Color(0xFFF4F6F0);
-  static const tint = Color(0xFFEEF5E6);
-  static const track = Color(0xFFE6E9E2);
-  static const border = Color(0xFFE8EBE4);
-  static const ink = Color(0xFF1C1F1A);
-  static const muted = Color(0xFF6B7066);
+
+  /// Modo elegido en Perfil: los colores de abajo cambian con él.
+  static bool isDark = false;
+
+  /// Texto e iconos sobre [lime]: oscuros en los dos modos.
+  static const onLime = Color(0xFF1C1F1A);
+  static Color get background => isDark ? const Color(0xFF121410) : const Color(0xFFF4F6F0);
+  static Color get tint => isDark ? const Color(0xFF24331E) : const Color(0xFFEEF5E6);
+  static Color get track => isDark ? const Color(0xFF30352C) : const Color(0xFFE6E9E2);
+  static Color get border => isDark ? const Color(0xFF31362D) : const Color(0xFFE8EBE4);
+  static Color get ink => isDark ? const Color(0xFFECF0E7) : const Color(0xFF1C1F1A);
+  static Color get muted => isDark ? const Color(0xFFA9B0A2) : const Color(0xFF6B7066);
 
   /// Cabeceras oscuras del modo admin y banner de edición.
-  static const night = Color(0xFF1C1F1A);
+  static Color get night => isDark ? const Color(0xFF262D22) : const Color(0xFF1C1F1A);
 
   /// Texto secundario sobre [night].
   static const onNightMuted = Color(0xFFC6D2BD);
 
   /// Agotado, quitar y errores.
-  static const danger = Color(0xFFA6261A);
-  static const dangerTint = Color(0xFFFBE7E5);
+  static Color get danger => isDark ? const Color(0xFFFF8A7D) : const Color(0xFFA6261A);
+  static Color get dangerTint => isDark ? const Color(0xFF3D201D) : const Color(0xFFFBE7E5);
 
   /// Stock bajo y sustitutos.
-  static const warning = Color(0xFF92400E);
-  static const warningTint = Color(0xFFFDF1DC);
+  static Color get warning => isDark ? const Color(0xFFF0B066) : const Color(0xFF92400E);
+  static Color get warningTint => isDark ? const Color(0xFF3A2C17) : const Color(0xFFFDF1DC);
+
+  /// Fondo de tarjetas, campos, hojas y barra inferior.
+  static Color get surface => isDark ? const Color(0xFF1B1E18) : Colors.white;
+
+  /// Contorno de campos y botones.
+  static Color get outline =>
+      isDark ? const Color(0xFF3D4337) : const Color(0xFFDDE1D8);
+  static Color get outlineStrong =>
+      isDark ? const Color(0xFF4A5143) : const Color(0xFFCFD7C9);
+
+  /// Verde de relleno, con texto blanco encima. [green] es para texto e iconos.
+  static Color get greenFill =>
+      isDark ? const Color(0xFF3B7030) : const Color(0xFF2F5A27);
 
   // Radios: chips, botones, tarjetas y hojas inferiores.
   static const radiusS = 12.0;
@@ -57,7 +76,7 @@ abstract final class AppTheme {
       ? Duration.zero
       : value;
 
-  static const _textTheme = TextTheme(
+  static TextTheme get _textTheme => TextTheme(
     headlineMedium: TextStyle(
       fontSize: 28,
       fontWeight: FontWeight.w700,
@@ -104,24 +123,25 @@ abstract final class AppTheme {
     labelSmall: TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
   );
 
-  static final _fieldBorder = OutlineInputBorder(
+  static OutlineInputBorder get _fieldBorder => OutlineInputBorder(
     borderRadius: BorderRadius.circular(14),
-    borderSide: const BorderSide(color: border),
+    borderSide: BorderSide(color: border),
   );
 
-  static final light = ThemeData(
+  static ThemeData get current => ThemeData(
     useMaterial3: true,
     colorScheme: ColorScheme.fromSeed(
-      seedColor: green,
+      brightness: isDark ? Brightness.dark : Brightness.light,
+      seedColor: const Color(0xFF2F5A27),
       primary: green,
       secondary: lime,
-      surface: Colors.white,
+      surface: surface,
       onSurface: ink,
       error: danger,
     ),
     scaffoldBackgroundColor: background,
     textTheme: _textTheme,
-    appBarTheme: const AppBarTheme(
+    appBarTheme: AppBarTheme(
       backgroundColor: background,
       foregroundColor: ink,
       centerTitle: false,
@@ -135,40 +155,40 @@ abstract final class AppTheme {
     ),
     cardTheme: CardThemeData(
       elevation: 0,
-      color: Colors.white,
+      color: surface,
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(radiusL),
-        side: const BorderSide(color: border),
+        side: BorderSide(color: border),
       ),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: Colors.white,
+      fillColor: surface,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       border: _fieldBorder,
       enabledBorder: _fieldBorder,
       focusedBorder: _fieldBorder.copyWith(
-        borderSide: const BorderSide(color: green, width: 2),
+        borderSide: BorderSide(color: green, width: 2),
       ),
       errorBorder: _fieldBorder.copyWith(
-        borderSide: const BorderSide(color: danger),
+        borderSide: BorderSide(color: danger),
       ),
       focusedErrorBorder: _fieldBorder.copyWith(
-        borderSide: const BorderSide(color: danger, width: 2),
+        borderSide: BorderSide(color: danger, width: 2),
       ),
-      labelStyle: const TextStyle(color: muted),
-      floatingLabelStyle: const TextStyle(
+      labelStyle: TextStyle(color: muted),
+      floatingLabelStyle: TextStyle(
         color: green,
         fontWeight: FontWeight.w600,
       ),
-      hintStyle: const TextStyle(color: muted),
+      hintStyle: TextStyle(color: muted),
       prefixIconColor: muted,
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         backgroundColor: lime,
-        foregroundColor: ink,
+        foregroundColor: onLime,
         disabledBackgroundColor: track,
         disabledForegroundColor: muted,
         minimumSize: const Size(48, 48),
@@ -180,7 +200,7 @@ abstract final class AppTheme {
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-        backgroundColor: Colors.white,
+        backgroundColor: surface,
         foregroundColor: ink,
         minimumSize: const Size(48, 48),
         side: const BorderSide(color: Color(0xFFDDE1D8), width: 1.5),
@@ -202,10 +222,10 @@ abstract final class AppTheme {
     ),
     floatingActionButtonTheme: const FloatingActionButtonThemeData(
       backgroundColor: lime,
-      foregroundColor: ink,
+      foregroundColor: onLime,
     ),
-    bottomSheetTheme: const BottomSheetThemeData(
-      backgroundColor: Colors.white,
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: surface,
       surfaceTintColor: Colors.transparent,
       showDragHandle: true,
       dragHandleColor: border,
@@ -214,7 +234,7 @@ abstract final class AppTheme {
       ),
     ),
     dialogTheme: DialogThemeData(
-      backgroundColor: Colors.white,
+      backgroundColor: surface,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(radiusL),
@@ -222,48 +242,48 @@ abstract final class AppTheme {
     ),
     snackBarTheme: SnackBarThemeData(
       backgroundColor: night,
-      contentTextStyle: const TextStyle(color: Colors.white, fontSize: 15),
+      contentTextStyle: TextStyle(color: surface, fontSize: 15),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(radiusS),
       ),
     ),
     chipTheme: ChipThemeData(
-      backgroundColor: Colors.white,
-      side: const BorderSide(color: border),
+      backgroundColor: surface,
+      side: BorderSide(color: border),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(radiusS),
       ),
-      labelStyle: const TextStyle(
+      labelStyle: TextStyle(
         color: ink,
         fontSize: 14,
         fontWeight: FontWeight.w500,
       ),
     ),
-    dividerTheme: const DividerThemeData(color: border, space: 1),
+    dividerTheme: DividerThemeData(color: border, space: 1),
     switchTheme: SwitchThemeData(
       thumbColor: WidgetStateProperty.resolveWith(
         (states) => states.contains(WidgetState.selected) ? lime : Colors.white,
       ),
       trackColor: WidgetStateProperty.resolveWith(
-        (states) => states.contains(WidgetState.selected) ? green : track,
+        (states) => states.contains(WidgetState.selected) ? greenFill : track,
       ),
       trackOutlineColor: WidgetStateProperty.resolveWith(
         (states) => states.contains(WidgetState.selected)
             ? Colors.transparent
-            : const Color(0xFFDDE1D8),
+            : outline,
       ),
     ),
     checkboxTheme: CheckboxThemeData(
       fillColor: WidgetStateProperty.resolveWith(
         (states) =>
-            states.contains(WidgetState.selected) ? green : Colors.white,
+            states.contains(WidgetState.selected) ? greenFill : surface,
       ),
       checkColor: const WidgetStatePropertyAll(Colors.white),
       side: const BorderSide(color: Color(0xFFCFD7C9), width: 2),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
     ),
     navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: Colors.white,
+      backgroundColor: surface,
       indicatorColor: lime,
       surfaceTintColor: Colors.transparent,
       indicatorShape: const StadiumBorder(),
@@ -278,7 +298,7 @@ abstract final class AppTheme {
       ),
       iconTheme: WidgetStateProperty.resolveWith(
         (states) => IconThemeData(
-          color: states.contains(WidgetState.selected) ? ink : muted,
+          color: states.contains(WidgetState.selected) ? onLime : muted,
         ),
       ),
     ),

@@ -80,7 +80,7 @@ class _RoutePickerState extends State<_RoutePicker> {
         .toList();
     final border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(AppTheme.radiusL),
-      borderSide: const BorderSide(color: Color(0xFFDDE1D8), width: 1.5),
+      borderSide: BorderSide(color: AppTheme.outline, width: 1.5),
     );
     return Column(
       children: [
@@ -88,7 +88,7 @@ class _RoutePickerState extends State<_RoutePicker> {
           padding: const EdgeInsets.fromLTRB(20, 0, 8, 12),
           child: Row(
             children: [
-              const Expanded(
+              Expanded(
                 child: Text(
                   'Elige tus productos',
                   style: TextStyle(
@@ -117,11 +117,11 @@ class _RoutePickerState extends State<_RoutePicker> {
           child: TextField(
             onChanged: (value) => setState(() => _query = value),
             textInputAction: TextInputAction.search,
-            style: const TextStyle(fontSize: 17, color: AppTheme.ink),
+            style: TextStyle(fontSize: 17, color: AppTheme.ink),
             decoration: InputDecoration(
               hintText: 'Buscar por nombre o categoría',
-              hintStyle: const TextStyle(color: AppTheme.muted, fontSize: 17),
-              prefixIcon: const Padding(
+              hintStyle: TextStyle(color: AppTheme.muted, fontSize: 17),
+              prefixIcon: Padding(
                 padding: EdgeInsets.only(left: 12, right: 4),
                 child: Icon(Icons.search_rounded, color: AppTheme.muted),
               ),
@@ -131,7 +131,7 @@ class _RoutePickerState extends State<_RoutePicker> {
               border: border,
               enabledBorder: border,
               focusedBorder: border.copyWith(
-                borderSide: const BorderSide(color: AppTheme.green, width: 2),
+                borderSide: BorderSide(color: AppTheme.green, width: 2),
               ),
             ),
           ),
@@ -220,13 +220,13 @@ class _ProductRow extends StatelessWidget {
                   width: 30,
                   height: 30,
                   decoration: BoxDecoration(
-                    color: checked ? AppTheme.green : Colors.white,
+                    color: checked ? AppTheme.greenFill : AppTheme.surface,
                     borderRadius: BorderRadius.circular(9),
                     border: Border.all(
                       color: checked
                           ? AppTheme.green
                           : enabled
-                          ? const Color(0xFFCFD7C9)
+                          ? AppTheme.outlineStrong
                           : AppTheme.border,
                       width: 2.5,
                     ),
@@ -263,7 +263,7 @@ class _ProductRow extends StatelessWidget {
                       if (product.category.isNotEmpty)
                         Text(
                           product.category,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: AppTheme.muted,
                             fontSize: 15,
                           ),
@@ -281,7 +281,7 @@ class _ProductRow extends StatelessWidget {
                       color: AppTheme.dangerTint,
                       borderRadius: BorderRadius.circular(999),
                     ),
-                    child: const Text(
+                    child: Text(
                       'Agotado',
                       style: TextStyle(
                         color: AppTheme.danger,

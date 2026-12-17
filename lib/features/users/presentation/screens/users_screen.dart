@@ -92,7 +92,7 @@ class UsersScreen extends ConsumerWidget {
                   ],
                   Semantics(
                     header: true,
-                    child: const Text(
+                    child: Text(
                       'Usuarios',
                       style: TextStyle(
                         color: AppTheme.ink,
@@ -109,7 +109,7 @@ class UsersScreen extends ConsumerWidget {
               child: AnimatedSwitcher(
                 duration: AppTheme.motion(context, AppTheme.medium),
                 child: users.when(
-                  loading: () => const Center(
+                  loading: () => Center(
                     key: ValueKey('loading'),
                     child: CircularProgressIndicator(color: AppTheme.green),
                   ),
@@ -219,13 +219,13 @@ class _UserCard extends StatelessWidget {
             width: 60,
             height: 60,
             alignment: Alignment.center,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: AppTheme.tint,
               shape: BoxShape.circle,
             ),
             child: Text(
               _initials(user),
-              style: const TextStyle(
+              style: TextStyle(
                 color: AppTheme.green,
                 fontSize: 20,
                 fontWeight: FontWeight.w800,
@@ -239,7 +239,7 @@ class _UserCard extends StatelessWidget {
               children: [
                 Text(
                   '${user.name} ${user.lastName}',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppTheme.ink,
                     fontSize: 19,
                     fontWeight: FontWeight.w800,
@@ -249,7 +249,7 @@ class _UserCard extends StatelessWidget {
                   user.email,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: AppTheme.muted, fontSize: 16),
+                  style: TextStyle(color: AppTheme.muted, fontSize: 16),
                 ),
               ],
             ),
@@ -352,13 +352,13 @@ class _EditUserSheetState extends ConsumerState<_EditUserSheet> {
                       width: 72,
                       height: 72,
                       alignment: Alignment.center,
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         color: AppTheme.tint,
                         shape: BoxShape.circle,
                       ),
                       child: Text(
                         _initials(widget.user),
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppTheme.green,
                           fontSize: 24,
                           fontWeight: FontWeight.w800,
@@ -372,7 +372,7 @@ class _EditUserSheetState extends ConsumerState<_EditUserSheet> {
                         children: [
                           Text(
                             '${widget.user.name} ${widget.user.lastName}',
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: AppTheme.ink,
                               fontSize: 26,
                               fontWeight: FontWeight.w800,
@@ -382,7 +382,7 @@ class _EditUserSheetState extends ConsumerState<_EditUserSheet> {
                           Text(
                             '${widget.user.email} · '
                             '${widget.user.role == 'admin' ? 'Administrador' : 'Cliente'}',
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: AppTheme.muted,
                               fontSize: 16,
                             ),
@@ -422,7 +422,7 @@ class _EditUserSheetState extends ConsumerState<_EditUserSheet> {
                 const SizedBox(height: 12),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: const Text(
+                  title: Text(
                     'Cuenta activa',
                     style: TextStyle(
                       color: AppTheme.ink,
@@ -430,7 +430,7 @@ class _EditUserSheetState extends ConsumerState<_EditUserSheet> {
                       fontWeight: FontWeight.w800,
                     ),
                   ),
-                  subtitle: const Text(
+                  subtitle: Text(
                     'Si la desactivas, no podrá iniciar sesión',
                     style: TextStyle(color: AppTheme.muted, fontSize: 15),
                   ),
@@ -449,7 +449,7 @@ class _EditUserSheetState extends ConsumerState<_EditUserSheet> {
                     ),
                     child: Text(
                       _error!,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppTheme.danger,
                         fontWeight: FontWeight.w600,
                       ),
@@ -462,7 +462,7 @@ class _EditUserSheetState extends ConsumerState<_EditUserSheet> {
                     minimumSize: const Size.fromHeight(58),
                   ),
                   child: _saving
-                      ? const SizedBox(
+                      ? SizedBox(
                           width: 22,
                           height: 22,
                           child: CircularProgressIndicator(
@@ -525,7 +525,7 @@ class _NewUserDialogState extends State<_NewUserDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      icon: const Icon(Icons.person_add_alt_1, color: AppTheme.green),
+      icon: Icon(Icons.person_add_alt_1, color: AppTheme.green),
       title: const Text('Nuevo usuario'),
       content: Form(
         key: _formKey,

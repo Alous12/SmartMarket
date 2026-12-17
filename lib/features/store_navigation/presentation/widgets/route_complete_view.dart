@@ -44,7 +44,7 @@ class RouteCompleteView extends StatelessWidget {
         children: [
           Container(
             width: double.infinity,
-            color: AppTheme.green,
+            color: AppTheme.greenFill,
             padding: EdgeInsets.fromLTRB(24, top + 36, 24, 56),
             child: Column(
               children: [
@@ -82,7 +82,7 @@ class RouteCompleteView extends StatelessWidget {
             child: Transform.translate(
               offset: const Offset(0, -26),
               child: Container(
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: AppTheme.background,
                   borderRadius: BorderRadius.vertical(
                     top: Radius.circular(AppTheme.radiusXL + 4),
@@ -124,7 +124,7 @@ class RouteCompleteView extends StatelessWidget {
                           Container(
                             padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
                             decoration: BoxDecoration(
-                              color: Colors.white,
+                              color: AppTheme.surface,
                               borderRadius: BorderRadius.circular(
                                 AppTheme.radiusL,
                               ),
@@ -227,7 +227,7 @@ class _Badge extends StatelessWidget {
             color: AppTheme.lime,
             shape: BoxShape.circle,
           ),
-          child: const Icon(Icons.check_rounded, size: 46, color: AppTheme.ink),
+          child: const Icon(Icons.check_rounded, size: 46, color: AppTheme.onLime),
         ),
       ),
     );
@@ -245,7 +245,7 @@ class _Stat extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppTheme.surface,
         borderRadius: BorderRadius.circular(AppTheme.radiusL),
         border: Border.all(color: AppTheme.border, width: 1.5),
       ),
@@ -257,7 +257,7 @@ class _Stat extends StatelessWidget {
             alignment: Alignment.centerLeft,
             child: Text(
               value,
-              style: const TextStyle(
+              style: TextStyle(
                 color: AppTheme.ink,
                 fontSize: 24,
                 fontWeight: FontWeight.w800,
@@ -266,7 +266,7 @@ class _Stat extends StatelessWidget {
           ),
           Text(
             label,
-            style: const TextStyle(color: AppTheme.muted, fontSize: 15),
+            style: TextStyle(color: AppTheme.muted, fontSize: 15),
           ),
         ],
       ),
@@ -288,7 +288,7 @@ class _Line extends StatelessWidget {
         Expanded(
           child: Text(
             label,
-            style: const TextStyle(color: AppTheme.muted, fontSize: 16),
+            style: TextStyle(color: AppTheme.muted, fontSize: 16),
           ),
         ),
         const SizedBox(width: 12),
@@ -296,7 +296,7 @@ class _Line extends StatelessWidget {
           child: Text(
             value,
             textAlign: TextAlign.end,
-            style: const TextStyle(
+            style: TextStyle(
               color: AppTheme.ink,
               fontSize: 16,
               fontWeight: FontWeight.w800,
