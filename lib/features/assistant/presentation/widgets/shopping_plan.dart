@@ -56,6 +56,10 @@ String? quantityFor(List<AssistantIngredient> ingredients, String name) {
   return ingredientQuantity(match);
 }
 
+/// Suma de los productos que lleva la ruta, una unidad de cada uno.
+double planTotal(List<PlanRow> rows) =>
+    rows.fold(0, (sum, row) => sum + (row.selected?.price ?? 0));
+
 /// Arma las filas de la lista para la sucursal de [route].
 List<PlanRow> planRows(RecipeAvailability availability, ShoppingRoute? route) {
   final branchId = route?.branchId;
@@ -103,7 +107,8 @@ PlanRow _row(
     return PlanRow(
       item: item,
       status: PlanStatus.substitute,
-      detail: 'Agotado · sustituto: ${stop.productName.toLowerCase()}',
+      detail:
+          '${item.blockedBy ?? 'Agotado'} · sustituto: ${stop.productName.toLowerCase()}',
       options: options,
       selected: selected,
     );
@@ -118,7 +123,9 @@ PlanRow _row(
   return PlanRow(
     item: item,
     status: PlanStatus.missing,
-    detail: elsewhere != null
+    detail: item.blockedBy != null
+        ? 'No va con tu perfil: ${item.blockedBy}'
+        : elsewhere != null
         ? 'Agotado · hay en ${elsewhere.branchName}'
         : options.isEmpty
         ? 'No hay en ningún supermercado'

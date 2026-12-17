@@ -92,6 +92,24 @@ export async function findAvailableProducts(
   }));
 }
 
+/** Precio del producto más barato con stock de cada ingrediente en la sucursal. */
+export async function findLowestPrices(
+  branchId: number,
+): Promise<Array<{ name: string; price: number }>> {
+  const [rows] = await pool.execute<RowDataPacket[]>(
+    `SELECT ingredient.name, MIN(p.price) AS price
+     FROM ingredients ingredient
+     JOIN product_ingredients pi ON pi.ingredient_id = ingredient.ingredient_id
+     JOIN products p ON p.product_id = pi.product_id AND p.status = TRUE
+     JOIN inventory i ON i.product_id = p.product_id
+       AND i.branch_id = ? AND i.stock_quantity > 0
+     GROUP BY ingredient.ingredient_id, ingredient.name
+     ORDER BY ingredient.name`,
+    [branchId],
+  );
+  return rows.map((row) => ({ name: String(row.name), price: Number(row.price) }));
+}
+
 /** Alternativas de esos ingredientes, de la mejor a la peor. */
 export async function findSubstitutions(
   ingredientIds: number[],

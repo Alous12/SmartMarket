@@ -118,6 +118,8 @@ export interface IngredientAvailabilityItem extends ShoppingListItem {
   substitutes: SubstituteInBranch[];
   product_options: ProductOption[];
   invalid_selected_branches: number[];
+  /** Preferencia del perfil alimentario que dejó al ingrediente sin producto. */
+  blocked_by?: string | null;
 }
 
 export interface ShoppingRouteStop {
@@ -145,6 +147,10 @@ export type IngredientAvailabilityList = Omit<ShoppingList, 'items'> & {
   items: IngredientAvailabilityItem[];
   /** Un recorrido por sucursal con algo de la lista, de mejor a peor. */
   routes: ShoppingRoute[];
+  /** Presupuesto de la petición en bolivianos; null si no tiene. */
+  budget?: number | null;
+  /** Perfil alimentario aplicado a la lista. */
+  food_preferences?: string[];
   /** Qué prefiere el usuario, para explicar el orden de las opciones. */
   assistant_profile?: {
     prefer_lower_price: boolean;

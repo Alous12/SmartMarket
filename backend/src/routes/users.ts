@@ -5,6 +5,10 @@ import {
   updateOwnAssistantSettings,
 } from '../controllers/assistant-settings-controller.js';
 import {
+  getOwnFoodPreferences,
+  replaceOwnFoodPreferences,
+} from '../controllers/food-preference-controller.js';
+import {
   changeOwnPassword,
   createUser,
   deactivateUser,
@@ -28,6 +32,9 @@ usersRouter.put('/me/password', authenticate, changeOwnPassword);
 // Interruptores de Perfil: cómo elige el asistente.
 usersRouter.get('/me/assistant-settings', authenticate, getOwnAssistantSettings);
 usersRouter.patch('/me/assistant-settings', authenticate, updateOwnAssistantSettings);
+// Perfil alimentario: dieta, alergias y lo que evita.
+usersRouter.get('/me/food-preferences', authenticate, getOwnFoodPreferences);
+usersRouter.put('/me/food-preferences', authenticate, replaceOwnFoodPreferences);
 usersRouter.get('/', ...requireAdmin, listUsers);
 usersRouter.get('/:userId', ...requireAdmin, getUser);
 usersRouter.patch('/:userId', ...requireAdmin, updateUser);

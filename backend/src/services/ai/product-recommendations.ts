@@ -21,6 +21,7 @@ export async function recommendProducts(
   items: IngredientAvailabilityItem[],
   history: SelectionHistoryEntry[] = [],
   ingredientPreferences: Array<{ ingredient_id: number; preference_type: 'PREFER' | 'AVOID' }> = [],
+  foodPreferences: string[] = [],
 ): Promise<ProductChoice[]> {
   const candidates = items.flatMap((item) => item.product_options.map((option) => ({
     item_id: item.item_id, ingredient: item.name, branch_id: option.branch_id,
@@ -51,7 +52,8 @@ export async function recommendProducts(
     entry.ingredient_id, entry.product_name, entry.price, entry.unit_of_measure,
     entry.chose_cheapest,
   ]);
-  const compactIntents = [...new Set(intents)].slice(0, 8);
+  // El perfil alimentario va completo; lo aprendido de otros mensajes, limitado.
+  const compactIntents = [...new Set([...foodPreferences, ...[...new Set(intents)].slice(0, 8)])];
   const compactPreferences = ingredientPreferences
     .filter((entry) => ingredientIds.has(entry.ingredient_id));
   const input = {

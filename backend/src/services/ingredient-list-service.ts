@@ -8,11 +8,14 @@ import type {
 import * as assistantRequestRepository from '../repositories/assistant-request-repository.js';
 import * as choiceRepository from '../repositories/assistant-choice-repository.js';
 import * as branchRepository from '../repositories/branch-repository.js';
+import * as foodPreferenceRepository from '../repositories/food-preference-repository.js';
 import * as ingredientRepository from '../repositories/ingredient-repository.js';
 import * as settingsRepository from '../repositories/assistant-settings-repository.js';
 import * as shoppingListRepository from '../repositories/shopping-list-repository.js';
 import { applyAssistantSettings } from './assistant-settings-service.js';
 import { getIdentity } from './auth-service.js';
+import { fitRoutesToBudget } from './budget.js';
+import { applyFoodPreferences } from './food-preferences.js';
 import { buildIngredientAvailability } from './ingredient-availability.js';
 import {
   buildIngredientList,
@@ -120,7 +123,7 @@ export async function getIngredientAvailability(
     ),
   ];
   const substitutions = await ingredientRepository.findSubstitutions(ingredientIds);
-  const [products, branches, choices, recommendations, learnedProfile, settings, frequent] =
+  const [products, branches, choices, recommendations, learnedProfile, settings, frequent, foodPreferences] =
     await Promise.all([
       ingredientRepository.findAvailableProducts([
         ...ingredientIds,
@@ -132,15 +135,20 @@ export async function getIngredientAvailability(
       choiceRepository.findProfile(identity.userId),
       settingsRepository.find(identity.userId),
       settingsRepository.findFrequentProducts(identity.userId),
+      foodPreferenceRepository.find(identity.userId),
     ]);
   // Los interruptores de Perfil ajustan el perfil aprendido; por defecto no cambian nada.
   const profile = applyAssistantSettings(learnedProfile, settings);
 
+  // Se filtra con el perfil actual: también vale al repetir una receta antigua.
+  const allowed = applyFoodPreferences(
+    foodPreferences, list.items, substitutions, products,
+  );
   const { items, routes } = buildIngredientAvailability({
     items: list.items,
     branchId: list.branch_id,
     branches,
-    products,
+    products: allowed.products,
     substitutions,
     choices,
     recommendations,
@@ -152,8 +160,13 @@ export async function getIngredientAvailability(
     ...list,
     branch_name:
       branches.find((branch) => branch.branch_id === list.branch_id)?.name ?? null,
-    items,
-    routes,
+    items: items.map((item) => ({
+      ...item,
+      blocked_by: allowed.blockedItems.get(item.item_id) ?? null,
+    })),
+    routes: fitRoutesToBudget(routes, items, request.budget, choices),
+    budget: request.budget,
+    food_preferences: foodPreferences,
     // Para explicar en la app por qué una opción va primero.
     assistant_profile: {
       prefer_lower_price: profile.preferLowerPrice,

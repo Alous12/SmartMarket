@@ -64,6 +64,7 @@ class AssistantApi {
     required String prompt,
     int? branchId,
     String? modelId,
+    double? budget,
   }) {
     return _send(
       () => _client.post(
@@ -76,6 +77,7 @@ class AssistantApi {
           'prompt': prompt,
           'branch_id': ?branchId,
           'model_id': ?modelId,
+          'budget': ?budget,
         }),
       ),
       parse: (data) => AssistantRequest.fromJson(_object(data)),

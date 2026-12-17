@@ -1,4 +1,5 @@
 import { HttpError } from '../middlewares/http-error.js';
+import { maxBudget } from './budget.js';
 
 // Límite de la columna TEXT de MySQL.
 export const maxPromptBytes = 65535;
@@ -14,18 +15,20 @@ function isPositiveId(value: unknown): value is number {
 /**
  * Valida el cuerpo de la petición y devuelve el texto exactamente como lo
  * escribió el usuario, sin recortar ni normalizar, junto con la sucursal
- * seleccionada (opcional).
+ * seleccionada y el presupuesto en bolivianos (ambos opcionales).
  */
 export function parseAssistantRequest(body: unknown): {
   prompt: string;
   branchId: number | null;
   modelId?: string;
+  budget?: number;
 } {
   if (!isRecord(body)) {
     throw new HttpError(400, 'El cuerpo de la solicitud debe ser un objeto JSON.');
   }
   const unexpectedField = Object.keys(body).find(
-    (field) => field !== 'prompt' && field !== 'branch_id' && field !== 'model_id',
+    (field) => field !== 'prompt' && field !== 'branch_id' && field !== 'model_id' &&
+      field !== 'budget',
   );
   if (unexpectedField) {
     throw new HttpError(400, `El campo ${unexpectedField} no está permitido.`);
@@ -40,14 +43,21 @@ export function parseAssistantRequest(body: unknown): {
       (typeof body.model_id !== 'string' || !body.model_id.trim())) {
     throw new HttpError(400, 'model_id debe ser un identificador de modelo.');
   }
-  const modelId = typeof body.model_id === 'string' ? body.model_id : undefined;
+  if (body.budget !== undefined &&
+      (typeof body.budget !== 'number' || !(body.budget > 0) || body.budget > maxBudget)) {
+    throw new HttpError(400, `El presupuesto debe ser mayor que 0 y hasta ${maxBudget} Bs.`);
+  }
+  const optional = {
+    ...(typeof body.model_id === 'string' ? { modelId: body.model_id } : {}),
+    ...(typeof body.budget === 'number' ? { budget: Math.round(body.budget * 100) / 100 } : {}),
+  };
   if (body.branch_id === undefined) {
-    return { prompt: body.prompt, branchId: null, ...(modelId === undefined ? {} : { modelId }) };
+    return { prompt: body.prompt, branchId: null, ...optional };
   }
   if (!isPositiveId(body.branch_id)) {
     throw new HttpError(400, 'branch_id debe ser un entero positivo.');
   }
-  return { prompt: body.prompt, branchId: body.branch_id, ...(modelId === undefined ? {} : { modelId }) };
+  return { prompt: body.prompt, branchId: body.branch_id, ...optional };
 }
 
 export function parseRequestId(value: string | string[]): number {

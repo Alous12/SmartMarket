@@ -72,6 +72,7 @@ class IngredientAvailability {
     this.productOptions = const [],
     this.invalidSelectedBranches = const [],
     this.excluded = false,
+    this.blockedBy,
   });
 
   final int itemId;
@@ -88,6 +89,9 @@ class IngredientAvailability {
   final List<IngredientProductOption> productOptions;
   final List<int> invalidSelectedBranches;
   final bool excluded;
+
+  /// Preferencia del perfil alimentario que lo dejó sin producto.
+  final String? blockedBy;
 
   /// No hay producto de este ingrediente en ningún supermercado.
   bool get isNowhere => status != IngredientStatus.available && !inOtherBranch;
@@ -119,6 +123,7 @@ class IngredientAvailability {
       invalidSelectedBranches:
           (json['invalid_selected_branches'] as List? ?? const []).cast<int>(),
       excluded: json['excluded'] as bool? ?? false,
+      blockedBy: json['blocked_by'] as String?,
     );
   }
 }
@@ -205,6 +210,8 @@ class RecipeAvailability {
     this.routes = const [],
     this.preferLowerPrice = false,
     this.frequentProducts = const {},
+    this.budget,
+    this.foodPreferences = const [],
   });
 
   final int branchId;
@@ -215,6 +222,12 @@ class RecipeAvailability {
 
   /// Producto -> veces que el usuario lo eligió (solo con «Recordar mis marcas»).
   final Map<int, int> frequentProducts;
+
+  /// Presupuesto de la petición en bolivianos, si tiene.
+  final double? budget;
+
+  /// Perfil alimentario aplicado a la lista.
+  final List<String> foodPreferences;
 
   /// Un recorrido por supermercado con algo de la lista, de mejor a peor.
   final List<ShoppingRoute> routes;
@@ -231,6 +244,10 @@ class RecipeAvailability {
             in (json['routes'] as List).cast<Map<String, dynamic>>())
           ShoppingRoute.fromJson(route),
       ],
+      budget: (json['budget'] as num?)?.toDouble(),
+      foodPreferences: (json['food_preferences'] as List? ?? const [])
+          .cast<String>()
+          .toList(),
       preferLowerPrice:
           (json['assistant_profile']
                   as Map<String, dynamic>?)?['prefer_lower_price']

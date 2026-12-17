@@ -33,6 +33,22 @@ class AssistantSettings {
       );
 }
 
+/// Perfil alimentario: las opciones de la lista y lo que la persona tiene.
+class FoodPreferences {
+  const FoodPreferences({required this.options, required this.selected});
+
+  final List<String> options;
+
+  /// Incluye las que escribió la persona, que no están en [options].
+  final List<String> selected;
+
+  factory FoodPreferences.fromJson(Map<String, dynamic> json) =>
+      FoodPreferences(
+        options: (json['options'] as List).cast<String>().toList(),
+        selected: (json['selected'] as List).cast<String>().toList(),
+      );
+}
+
 class UserApiException implements Exception {
   const UserApiException(this.message);
 
@@ -203,6 +219,39 @@ class UserApi {
       ),
     );
     return _readSettings(_decodeResponse(response));
+  }
+
+  /// Dieta, alergias y lo que evita la persona con la sesión iniciada.
+  Future<FoodPreferences> getFoodPreferences() async {
+    final response = await _send(
+      () async => _client.get(_foodUri, headers: await _authHeaders()),
+    );
+    return _readFood(_decodeResponse(response));
+  }
+
+  /// Reemplaza el perfil alimentario completo.
+  Future<FoodPreferences> saveFoodPreferences(List<String> preferences) async {
+    final response = await _send(
+      () async => _client.put(
+        _foodUri,
+        headers: await _authHeaders(json: true),
+        body: jsonEncode({'preferences': preferences}),
+      ),
+    );
+    return _readFood(_decodeResponse(response));
+  }
+
+  Uri get _foodUri =>
+      _usersUri.replace(path: '${_usersUri.path}/me/food-preferences');
+
+  FoodPreferences _readFood(Map<String, dynamic> body) {
+    try {
+      return FoodPreferences.fromJson(body['data'] as Map<String, dynamic>);
+    } on Object {
+      throw const UserApiException(
+        'El servidor devolvió preferencias inválidas.',
+      );
+    }
   }
 
   Uri get _settingsUri =>

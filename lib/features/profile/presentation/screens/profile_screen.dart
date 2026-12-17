@@ -7,11 +7,13 @@ import '../../../../core/widgets/section_label.dart';
 import '../../../../core/widgets/skeleton_box.dart';
 import '../../../../core/widgets/sm_buttons.dart';
 import '../../../../core/widgets/sm_text_field.dart';
+import '../../../assistant/presentation/providers/assistant_chat_provider.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
 import '../../../users/data/user_api.dart';
 import '../../../users/domain/entities/user.dart';
 import '../../../users/presentation/providers/users_providers.dart';
 import '../../../../app/providers/theme_provider.dart';
+import 'food_preferences_screen.dart';
 
 /// Datos de la persona con la sesión iniciada.
 final profileProvider = FutureProvider.autoDispose<User>(
@@ -85,6 +87,16 @@ class _ProfileBodyState extends ConsumerState<_ProfileBody> {
       rootNavigator: true,
     ).push<bool>(MaterialPageRoute(builder: (_) => const _PasswordScreen()));
     if (changed == true && mounted) _toast('Tu contraseña se cambió.');
+  }
+
+  Future<void> _openFood() async {
+    final saved = await Navigator.of(context, rootNavigator: true).push<bool>(
+      MaterialPageRoute(builder: (_) => const FoodPreferencesScreen()),
+    );
+    if (saved != true || !mounted) return;
+    _toast('Tu perfil alimentario se guardó.');
+    // Las listas que ya están en el chat se revisan con el perfil nuevo.
+    ref.read(assistantChatProvider.notifier).refreshAvailability();
   }
 
   Future<void> _setSetting(
@@ -189,6 +201,18 @@ class _ProfileBodyState extends ConsumerState<_ProfileBody> {
           ],
         ),
         if (!admin) ...[
+          const SizedBox(height: 24),
+          SectionLabel('Lo que comes'),
+          const SizedBox(height: 10),
+          _Group(
+            children: [
+              _NavRow(
+                title: 'Perfil alimentario',
+                subtitle: 'Dieta, alergias y lo que evitas',
+                onTap: _openFood,
+              ),
+            ],
+          ),
           const SizedBox(height: 24),
           SectionLabel('Cómo elige tu asistente'),
           const SizedBox(height: 10),

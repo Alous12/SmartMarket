@@ -8,6 +8,7 @@ import '../../../../core/widgets/staggered_entrance.dart';
 import '../../domain/entities/assistant_request.dart';
 import '../../domain/entities/recipe_availability.dart';
 import '../providers/assistant_chat_provider.dart';
+import 'plan_notes.dart';
 import 'product_choice_sheet.dart';
 import 'shopping_plan.dart';
 
@@ -884,6 +885,22 @@ class _ProductPlannerState extends State<_ProductPlanner> {
                 ? null
                 : (value) => setState(() => _branchId = value),
           ),
+        if (availability.foodPreferences.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          FoodProfileNote(preferences: availability.foodPreferences),
+        ],
+        if (availability.budget case final budget? when route != null) ...[
+          const SizedBox(height: 12),
+          Text(
+            'Total estimado: ${formatBs(planTotal(rows))}',
+            style: TextStyle(
+              color: AppTheme.ink,
+              fontSize: 16,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          BudgetStatus(total: planTotal(rows), budget: budget),
+        ],
         const SizedBox(height: 12),
         Text(
           'Revisa los productos y sus etiquetas: sus atributos no están verificados.',
@@ -1247,7 +1264,12 @@ class _MissingProducts extends StatelessWidget {
                         ),
                       ),
                       if (item.substitutes.isEmpty)
-                        Text('Sin reemplazo disponible', style: _hint)
+                        Text(
+                          item.blockedBy == null
+                              ? 'Sin reemplazo disponible'
+                              : 'No va con tu perfil: ${item.blockedBy}',
+                          style: _hint,
+                        )
                       else
                         for (final substitute in item.substitutes)
                           Text(

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/format/currency.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/voice/voice_provider.dart';
 import '../../../../core/voice/voice_service.dart';
@@ -19,6 +20,7 @@ import '../../domain/entities/recipe_availability.dart';
 import '../providers/assistant_chat_provider.dart';
 import '../providers/assistant_providers.dart';
 import '../widgets/assistant_messages.dart';
+import '../widgets/plan_notes.dart';
 import '../widgets/recipe_history_sheet.dart';
 import '../widgets/shopping_plan.dart';
 import 'shopping_list_screen.dart';
@@ -38,6 +40,9 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
   bool _repeating = false;
   bool _selectingProduct = false;
   String? _selectedModel;
+
+  /// Presupuesto de las próximas peticiones; null si no hay límite.
+  double? _budget;
   late final VoiceService _voice;
 
   @override
@@ -57,13 +62,22 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
     try {
       final sent = await ref
           .read(assistantChatProvider.notifier)
-          .send(_requestController.text, modelId: _selectedModel);
+          .send(
+            _requestController.text,
+            modelId: _selectedModel,
+            budget: _budget,
+          );
       if (sent && mounted) _requestController.clear();
     } on AssistantApiException catch (error) {
       if (mounted) _showError(error.message);
     } on AuthApiException catch (error) {
       if (mounted) _showError(error.message);
     }
+  }
+
+  Future<void> _editBudget() async {
+    final choice = await showBudgetDialog(context, _budget);
+    if (choice != null && mounted) setState(() => _budget = choice.budget);
   }
 
   /// Repite una receta sin consultar a la IA. Si solo hay un supermercado posible
@@ -289,6 +303,15 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
                     icon: Icons.location_on_outlined,
                     trailingIcon: locked ? null : Icons.expand_more_rounded,
                     onTap: locked || chat.sending ? null : _chooseStore,
+                  ),
+                  const SizedBox(width: 10),
+                  PillChip(
+                    label: _budget == null
+                        ? 'Presupuesto'
+                        : 'Hasta ${formatBs(_budget!)}',
+                    selected: _budget != null,
+                    icon: Icons.account_balance_wallet_outlined,
+                    onTap: chat.sending ? null : _editBudget,
                   ),
                   const SizedBox(width: 10),
                   ref
@@ -620,6 +643,7 @@ class _Suggestions extends StatelessWidget {
 
   static const _suggestions = [
     'Quiero preparar arroz con leche',
+    'Una cena para 4 con 80 Bs',
     'Quiero preparar lasaña de carne',
     'Quiero preparar un guiso de carne de res',
   ];

@@ -22,6 +22,7 @@ const columns = `
   response_message,
   response_rows,
   recommendations_ready,
+  budget,
   created_at,
   updated_at
 `;
@@ -51,6 +52,7 @@ export async function findById(
     response_message: row.response_message,
     ...readRows(row.response_rows),
     recommendations_ready: Boolean(row.recommendations_ready),
+    budget: row.budget === null ? null : Number(row.budget),
     created_at: row.created_at,
     updated_at: row.updated_at,
   };
@@ -87,11 +89,12 @@ export async function create(input: {
   userId: number;
   branchId: number | null;
   prompt: string;
+  budget: number | null;
 }): Promise<AssistantRequest> {
   const [result] = await pool.execute<ResultSetHeader>(
-    `INSERT INTO assistant_requests (user_id, branch_id, prompt, status)
-     VALUES (?, ?, ?, 'RECEIVED')`,
-    [input.userId, input.branchId, input.prompt],
+    `INSERT INTO assistant_requests (user_id, branch_id, prompt, budget, status)
+     VALUES (?, ?, ?, ?, 'RECEIVED')`,
+    [input.userId, input.branchId, input.prompt, input.budget],
   );
 
   const request = await findById(result.insertId);

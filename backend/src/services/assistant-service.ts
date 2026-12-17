@@ -11,6 +11,7 @@ import * as assistantRequestRepository from '../repositories/assistant-request-r
 import * as catalogRepository from '../repositories/catalog-repository.js';
 import * as choiceRepository from '../repositories/assistant-choice-repository.js';
 import * as branchRepository from '../repositories/branch-repository.js';
+import * as foodPreferenceRepository from '../repositories/food-preference-repository.js';
 import * as ingredientRepository from '../repositories/ingredient-repository.js';
 import * as productRepository from '../repositories/product-repository.js';
 import * as shoppingListRepository from '../repositories/shopping-list-repository.js';
@@ -28,9 +29,12 @@ import {
   maxAnalyzedPromptLength,
   parseCompactRecipeAnalysis,
   type RecipeAnalysis,
+  type RecipeConstraints,
 } from './ai/recipe-analysis.js';
 import { parseAssistantRequest } from './assistant-prompt.js';
 import { getIdentity } from './auth-service.js';
+import { budgetFromPrompt } from './budget.js';
+import { applyFoodPreferences, rememberableIntents } from './food-preferences.js';
 import { generateIngredientList } from './ingredient-list-service.js';
 import { buildIngredientAvailability } from './ingredient-availability.js';
 import { latestPerRecipe } from './recipe-history.js';
@@ -53,7 +57,7 @@ export async function submitRequest(
   body: unknown,
 ): Promise<AssistantRequest> {
   const identity = getIdentity(authorization);
-  const { prompt, branchId, modelId } = parseAssistantRequest(body);
+  const { prompt, branchId, modelId, budget } = parseAssistantRequest(body);
   let model: AiModel;
   try {
     model = resolveModel(modelId);
@@ -85,6 +89,8 @@ export async function submitRequest(
     userId: identity.userId,
     branchId: effectiveBranchId,
     prompt,
+    // Lo que dice el mensaje es para esta compra y manda sobre el botón.
+    budget: identity.role === 'admin' ? null : budgetFromPrompt(prompt) ?? budget ?? null,
   });
   const processing = await startProcessing(received);
   // La IA tarda unos segundos: se responde de inmediato y la app consulta el
@@ -140,6 +146,7 @@ async function startProcessing(
 async function analyzePrompt(
   prompt: string,
   model: AiModel,
+  constraints: RecipeConstraints,
 ): Promise<RecipeAnalysis> {
   if (prompt.length > maxAnalyzedPromptLength) {
     return {
@@ -149,7 +156,7 @@ async function analyzePrompt(
   }
   const catalogNames = await ingredientRepository.findAllNames();
   const output = await generateJson({
-    systemInstruction: buildCompactRecipeInstruction(catalogNames),
+    systemInstruction: buildCompactRecipeInstruction(catalogNames, constraints),
     userText: prompt,
     responseSchema: compactRecipeResponseSchema,
     // Una receta compleja puede necesitar muchos ingredientes. Este valor es
@@ -292,7 +299,13 @@ export async function processRequest(
       return;
     }
 
-    const analysis = await analyzePrompt(request.prompt, model);
+    const [foodPreferences, prices] = await Promise.all([
+      foodPreferenceRepository.find(request.user_id),
+      request.budget === null ? [] : ingredientRepository.findLowestPrices(request.branch_id),
+    ]);
+    const analysis = await analyzePrompt(request.prompt, model, {
+      foodPreferences, budget: request.budget, prices,
+    });
     if (!analysis.isRecipe) {
       await save('REJECTED', null, analysis.message);
       return;
@@ -302,7 +315,9 @@ export async function processRequest(
     recipeName = analysis.recipeName;
     await save('PROCESSING', recipeName, null);
     const list = await generateIngredientList(request, analysis.ingredients);
-    await choiceRepository.saveIntents(request.user_id, analysis.intents ?? []);
+    await choiceRepository.saveIntents(
+      request.user_id, rememberableIntents(analysis.intents ?? [], foodPreferences),
+    );
     const ingredientIds = list.items.flatMap((item) => item.ingredient_id === null ? [] : [item.ingredient_id]);
     const substitutions = await ingredientRepository.findSubstitutions(ingredientIds);
     const [products, branches, intents, history, profile] = await Promise.all([
@@ -313,10 +328,11 @@ export async function processRequest(
       choiceRepository.findProfile(request.user_id),
     ]);
     const candidates = buildIngredientAvailability({
-      items: list.items, branchId: request.branch_id, branches, products, substitutions,
+      items: list.items, branchId: request.branch_id, branches, substitutions,
+      products: applyFoodPreferences(foodPreferences, list.items, substitutions, products).products,
     });
     const recommendations = await recommendProducts(
-      model, request.prompt, intents, candidates.items, history, profile.preferences,
+      model, request.prompt, intents, candidates.items, history, profile.preferences, foodPreferences,
     );
     await choiceRepository.saveRecommendations(recommendations);
     await assistantRequestRepository.markRecommendationsReady(request.request_id);

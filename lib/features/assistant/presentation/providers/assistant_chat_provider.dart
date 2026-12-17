@@ -65,7 +65,7 @@ class AssistantChatNotifier extends Notifier<AssistantChatState> {
 
   /// Envía la petición y sigue su avance en segundo plano. Lanza una excepción
   /// si no se pudo enviar; devuelve false si ya hay otra en curso.
-  Future<bool> send(String prompt, {String? modelId}) async {
+  Future<bool> send(String prompt, {String? modelId, double? budget}) async {
     if (state.sending || prompt.trim().isEmpty) return false;
     _setSending(true);
     try {
@@ -79,6 +79,7 @@ class AssistantChatNotifier extends Notifier<AssistantChatState> {
         prompt: prompt,
         branchId: branchId,
         modelId: modelId,
+        budget: budget,
       );
       state = AssistantChatState(
         entries: [
@@ -155,6 +156,23 @@ class AssistantChatNotifier extends Notifier<AssistantChatState> {
 
   Future<void> retryAvailability(AssistantRequest request) async {
     await _loadAvailability(await _token(), request);
+  }
+
+  /// Vuelve a comparar las listas del chat, por ejemplo al cambiar el perfil.
+  void refreshAvailability() {
+    for (final entry in state.entries) {
+      if (entry.availability != null) {
+        unawaited(_refreshEntry(entry));
+      }
+    }
+  }
+
+  Future<void> _refreshEntry(AssistantChatEntry entry) async {
+    try {
+      await retryAvailability(entry.request);
+    } on Object {
+      // Sin sesión no hay nada que actualizar.
+    }
   }
 
   Future<void> selectProduct(

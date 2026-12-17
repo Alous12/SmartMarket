@@ -31,6 +31,8 @@ export interface AssistantRequest {
    */
   rows?: AdminAnswerRow[];
   recommendations_ready?: boolean;
+  /** Presupuesto en bolivianos; null si el usuario no puso uno. */
+  budget: number | null;
   created_at: Date;
   updated_at: Date;
 }

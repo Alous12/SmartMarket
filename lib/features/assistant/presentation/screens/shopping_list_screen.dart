@@ -10,6 +10,7 @@ import '../../../auth/data/auth_api.dart';
 import '../../data/assistant_api.dart';
 import '../../domain/entities/recipe_availability.dart';
 import '../providers/assistant_chat_provider.dart';
+import '../widgets/plan_notes.dart';
 import '../widgets/product_choice_sheet.dart';
 import '../widgets/shopping_plan.dart';
 import 'branch_choice_screen.dart';
@@ -116,10 +117,7 @@ class _ShoppingListScreenState extends ConsumerState<ShoppingListScreen> {
             for (final route in availability.routes)
               ListTile(
                 contentPadding: const EdgeInsets.symmetric(horizontal: 20),
-                leading: Icon(
-                  Icons.storefront_outlined,
-                  color: AppTheme.green,
-                ),
+                leading: Icon(Icons.storefront_outlined, color: AppTheme.green),
                 title: Text(
                   route.branchName,
                   style: const TextStyle(fontWeight: FontWeight.w700),
@@ -177,10 +175,8 @@ class _ShoppingListScreenState extends ConsumerState<ShoppingListScreen> {
     final visible = _onlyWarnings
         ? rows.where((r) => r.needsAttention).toList()
         : rows;
-    final total = rows.fold<double>(
-      0,
-      (sum, row) => sum + (row.selected?.price ?? 0),
-    );
+    final total = planTotal(rows);
+    final budget = availability.budget;
 
     return Scaffold(
       body: SafeArea(
@@ -235,6 +231,15 @@ class _ShoppingListScreenState extends ConsumerState<ShoppingListScreen> {
                           : null,
                     ),
                   ),
+                  if (availability.foodPreferences.isNotEmpty)
+                    SliverToBoxAdapter(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+                        child: FoodProfileNote(
+                          preferences: availability.foodPreferences,
+                        ),
+                      ),
+                    ),
                   SliverToBoxAdapter(
                     child: SizedBox(
                       height: 72,
@@ -289,34 +294,49 @@ class _ShoppingListScreenState extends ConsumerState<ShoppingListScreen> {
               ),
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(18, 12, 18, 12),
-                child: Row(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    if (budget != null && route != null) ...[
+                      BudgetStatus(total: total, budget: budget),
+                      const SizedBox(height: 6),
+                    ],
+                    Row(
                       children: [
-                        Text(
-                          'Total estimado',
-                          style: TextStyle(color: AppTheme.muted, fontSize: 15),
+                        Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Total estimado',
+                              style: TextStyle(
+                                color: AppTheme.muted,
+                                fontSize: 15,
+                              ),
+                            ),
+                            Text(
+                              formatBs(total),
+                              style: TextStyle(
+                                color: AppTheme.ink,
+                                fontSize: 26,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: -0.4,
+                              ),
+                            ),
+                          ],
                         ),
-                        Text(
-                          formatBs(total),
-                          style: TextStyle(
-                            color: AppTheme.ink,
-                            fontSize: 26,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: -0.4,
+                        const SizedBox(width: 16),
+                        Expanded(
+                          child: SmPrimaryButton(
+                            label: 'Ver rutas de compra',
+                            trailingIcon: Icons.arrow_forward_rounded,
+                            onPressed: routes.isEmpty || _busy
+                                ? null
+                                : _openRoutes,
                           ),
                         ),
                       ],
-                    ),
-                    const SizedBox(width: 16),
-                    Expanded(
-                      child: SmPrimaryButton(
-                        label: 'Ver rutas de compra',
-                        trailingIcon: Icons.arrow_forward_rounded,
-                        onPressed: routes.isEmpty || _busy ? null : _openRoutes,
-                      ),
                     ),
                   ],
                 ),
@@ -519,10 +539,7 @@ class _PlanRowCard extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       row.detail,
-                      style: TextStyle(
-                        color: AppTheme.muted,
-                        fontSize: 15,
-                      ),
+                      style: TextStyle(color: AppTheme.muted, fontSize: 15),
                     ),
                   ],
                 ),
