@@ -55,7 +55,7 @@ Future<void> _pumpAssistant(
         ),
         assistantPollIntervalProvider.overrideWithValue(Duration.zero),
       ],
-      child: MaterialApp(theme: AppTheme.light, home: home),
+      child: MaterialApp(theme: AppTheme.current, home: home),
     ),
   );
   await tester.pump();

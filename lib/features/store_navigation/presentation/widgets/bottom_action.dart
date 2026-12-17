@@ -71,7 +71,7 @@ class AssistantHintCard extends StatelessWidget {
         boxShadow: AppTheme.cardShadow,
       ),
       child: Material(
-        color: Colors.white,
+        color: AppTheme.surface,
         borderRadius: radius,
         child: InkWell(
           borderRadius: radius,
@@ -87,14 +87,14 @@ class AssistantHintCard extends StatelessWidget {
                     color: AppTheme.tint,
                     borderRadius: BorderRadius.circular(AppTheme.radiusS),
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.auto_awesome_outlined,
                     size: 22,
                     color: AppTheme.green,
                   ),
                 ),
                 const SizedBox(width: 14),
-                const Expanded(
+                Expanded(
                   child: Text(
                     '¿Vas a cocinar algo? Arma la lista desde un plato',
                     style: TextStyle(
@@ -105,7 +105,7 @@ class AssistantHintCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                const Icon(Icons.chevron_right_rounded, color: AppTheme.muted),
+                Icon(Icons.chevron_right_rounded, color: AppTheme.muted),
               ],
             ),
           ),
@@ -119,7 +119,7 @@ Future<bool> confirmExit(BuildContext context) async {
   final exit = await showDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
-      icon: const Icon(Icons.logout, color: AppTheme.green),
+      icon: Icon(Icons.logout, color: AppTheme.green),
       title: const Text('¿Salir de SmartMarket?'),
       content: const Text('Puedes seguir explorando el supermercado.'),
       actions: [

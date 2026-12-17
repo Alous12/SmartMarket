@@ -28,7 +28,7 @@ class RouteSummaryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const style = TextStyle(
+    final style = TextStyle(
       color: AppTheme.ink,
       fontSize: 16,
       fontWeight: FontWeight.w700,
@@ -40,7 +40,7 @@ class RouteSummaryCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppTheme.surface,
           borderRadius: BorderRadius.circular(999),
           boxShadow: AppTheme.cardShadow,
         ),

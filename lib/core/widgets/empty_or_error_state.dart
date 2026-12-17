@@ -48,7 +48,7 @@ class EmptyOrErrorState extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppTheme.ink,
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
@@ -57,7 +57,7 @@ class EmptyOrErrorState extends StatelessWidget {
                 if (message != null)
                   Text(
                     message!,
-                    style: const TextStyle(color: AppTheme.muted, fontSize: 14),
+                    style: TextStyle(color: AppTheme.muted, fontSize: 14),
                   ),
               ],
             ),
@@ -86,7 +86,7 @@ class EmptyOrErrorState extends StatelessWidget {
             Text(
               title,
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                 color: AppTheme.ink,
                 fontSize: 24,
                 fontWeight: FontWeight.w700,
@@ -99,7 +99,7 @@ class EmptyOrErrorState extends StatelessWidget {
               Text(
                 message!,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   color: AppTheme.muted,
                   fontSize: 17,
                   height: 1.45,

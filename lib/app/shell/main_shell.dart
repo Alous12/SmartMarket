@@ -84,7 +84,7 @@ class _MainShellState extends State<MainShell>
           ),
         ),
         bottomNavigationBar: DecoratedBox(
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             border: Border(top: BorderSide(color: AppTheme.border)),
           ),
           child: NavigationBar(
@@ -150,7 +150,7 @@ class _NavIcon extends StatelessWidget {
       child: Icon(
         selected ? filled : outlined,
         key: ValueKey(selected),
-        color: selected ? AppTheme.ink : AppTheme.muted,
+        color: selected ? AppTheme.onLime : AppTheme.muted,
       ),
     );
   }

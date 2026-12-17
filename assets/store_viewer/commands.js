@@ -99,6 +99,13 @@ export function createCommands(dispose) {
       requestRender();
       return true;
     },
+    /** Fondo del mapa según el modo claro u oscuro de la app. */
+    setDarkBackground(dark) {
+      const color = dark ? '#121410' : '#f4f6f0';
+      S.renderer?.setClearColor(color);
+      document.body.style.background = color;
+      requestRender();
+    },
     carry(value) { if (S.carried) S.carried.visible = Boolean(value); requestRender(); },
     setProductName(id, name) { return this.setProductNames({[id]: name}); },
     selectProduct(id, focus = true) { return selectProduct(id == null ? null : String(id), focus); },

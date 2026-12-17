@@ -76,7 +76,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           const SizedBox(height: 22),
                           Semantics(
                             header: true,
-                            child: const Text(
+                            child: Text(
                               'Dinos qué vas a cocinar. Nosotros te llevamos a cada producto.',
                               style: TextStyle(
                                 color: AppTheme.ink,
@@ -88,7 +88,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             ),
                           ),
                           const SizedBox(height: 10),
-                          const Text(
+                          Text(
                             'Inicia sesión para explorar el supermercado.',
                             style: TextStyle(
                               color: AppTheme.muted,
@@ -160,7 +160,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 ),
                 secondary: TextButton(
                   onPressed: isLoading ? null : _openRegister,
-                  child: const Text.rich(
+                  child: Text.rich(
                     TextSpan(
                       text: '¿No tienes cuenta? ',
                       style: TextStyle(

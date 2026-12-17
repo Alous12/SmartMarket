@@ -10,8 +10,8 @@ class SmCard extends StatelessWidget {
     this.padding = const EdgeInsets.all(AppTheme.space4),
     this.shadow = false,
     this.onTap,
-    this.color = Colors.white,
-    this.borderColor = AppTheme.border,
+    this.color,
+    this.borderColor,
     this.borderWidth = 1,
     this.radius = AppTheme.radiusL,
   });
@@ -20,8 +20,8 @@ class SmCard extends StatelessWidget {
   final EdgeInsetsGeometry padding;
   final bool shadow;
   final VoidCallback? onTap;
-  final Color color;
-  final Color borderColor;
+  final Color? color;
+  final Color? borderColor;
   final double borderWidth;
   final double radius;
 
@@ -34,10 +34,10 @@ class SmCard extends StatelessWidget {
         boxShadow: shadow ? AppTheme.cardShadow : null,
       ),
       child: Material(
-        color: color,
+        color: color ?? AppTheme.surface,
         shape: RoundedRectangleBorder(
           borderRadius: shape,
-          side: BorderSide(color: borderColor, width: borderWidth),
+          side: BorderSide(color: borderColor ?? AppTheme.border, width: borderWidth),
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(

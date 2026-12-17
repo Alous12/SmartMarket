@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../../../../core/theme/app_theme.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -104,7 +105,7 @@ class SupermarketViewportState extends State<SupermarketViewport>
       final controller = WebViewController();
       await controller.setJavaScriptMode(JavaScriptMode.unrestricted);
       if (!mounted || _closing) return;
-      await controller.setBackgroundColor(const Color(0xFFF4F6F0));
+      await controller.setBackgroundColor(AppTheme.background);
       if (!mounted || _closing) return;
       await controller.addJavaScriptChannel(
         'StoreViewer',
@@ -153,6 +154,8 @@ class SupermarketViewportState extends State<SupermarketViewport>
             'load_ms=${_loadWatch.elapsedMilliseconds} '
             'objects=${data['drawObjects']} products=${data['products']}',
           );
+          _sentDark = null;
+          _syncDarkBackground();
           _command('setContinuous', widget.measureContinuously);
           _command('setActive', _active);
           _command('setOneFingerMode', _oneFingerMode);
@@ -189,6 +192,16 @@ class SupermarketViewportState extends State<SupermarketViewport>
     } catch (error) {
       _onError('Respuesta inválida del visor: $error');
     }
+  }
+
+  bool? _sentDark;
+
+  /// Avisa al visor si cambió el modo claro u oscuro.
+  void _syncDarkBackground() {
+    if (!_ready || _sentDark == AppTheme.isDark) return;
+    _sentDark = AppTheme.isDark;
+    _controller?.setBackgroundColor(AppTheme.background);
+    _command('setDarkBackground', AppTheme.isDark);
   }
 
   void _command(String method, [Object? value]) {
@@ -409,13 +422,14 @@ class SupermarketViewportState extends State<SupermarketViewport>
         ),
       );
     }
+    _syncDarkBackground();
     return Stack(
       fit: StackFit.expand,
       children: [
         if (_controller != null) WebViewWidget(controller: _controller!),
         if (!_ready)
-          const ColoredBox(
-            color: Color(0xFFF4F6F0),
+          ColoredBox(
+            color: AppTheme.background,
             child: Center(
               child: Column(
                 mainAxisSize: MainAxisSize.min,

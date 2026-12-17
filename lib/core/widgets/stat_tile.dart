@@ -27,7 +27,7 @@ class StatTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final background = dark
         ? Colors.white.withValues(alpha: 0.08)
-        : Colors.white;
+        : AppTheme.surface;
     final labelColor = dark ? AppTheme.onNightMuted : AppTheme.muted;
     final valueColor = alert
         ? (dark ? const Color(0xFFFFC9A8) : AppTheme.warning)

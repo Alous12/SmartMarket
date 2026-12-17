@@ -11,7 +11,7 @@ import '../providers/assistant_chat_provider.dart';
 import 'product_choice_sheet.dart';
 import 'shopping_plan.dart';
 
-const _hint = TextStyle(color: AppTheme.muted, fontSize: 15, height: 1.35);
+TextStyle get _hint => TextStyle(color: AppTheme.muted, fontSize: 15, height: 1.35);
 
 /// Burbuja con la petición enviada: verde para clientes, `night` para el admin.
 class UserMessage extends StatelessWidget {
@@ -31,7 +31,7 @@ class UserMessage extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 16),
           decoration: BoxDecoration(
-            color: admin ? AppTheme.night : AppTheme.green,
+            color: admin ? AppTheme.night : AppTheme.greenFill,
             borderRadius: const BorderRadius.only(
               topLeft: Radius.circular(24),
               topRight: Radius.circular(24),
@@ -183,7 +183,7 @@ class AssistantReply extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: AppTheme.surface,
             border: Border.all(color: AppTheme.border, width: 1.5),
             borderRadius: BorderRadius.circular(AppTheme.radiusXL),
           ),
@@ -333,7 +333,7 @@ class AssistantAvatar extends StatelessWidget {
         child: Icon(
           Icons.auto_awesome_outlined,
           size: size * 0.42,
-          color: AppTheme.ink,
+          color: AppTheme.onLime,
         ),
       ),
     );
@@ -354,7 +354,7 @@ class _CardTitle extends StatelessWidget {
         Expanded(
           child: Text(
             title,
-            style: const TextStyle(
+            style: TextStyle(
               color: AppTheme.ink,
               fontSize: 20,
               fontWeight: FontWeight.w800,
@@ -478,7 +478,7 @@ class _StepRow extends StatelessWidget {
           border: Border.all(color: AppTheme.track, width: 3),
         ),
       ),
-      _StepState.running => const SizedBox(
+      _StepState.running => SizedBox(
         key: ValueKey('running'),
         width: 22,
         height: 22,
@@ -488,7 +488,7 @@ class _StepRow extends StatelessWidget {
           backgroundColor: AppTheme.track,
         ),
       ),
-      _StepState.done => const Icon(
+      _StepState.done => Icon(
         Icons.check_rounded,
         key: ValueKey('done'),
         size: 26,
@@ -591,7 +591,7 @@ class _RecipeResultState extends State<_RecipeResult> {
                 trailing: AnimatedRotation(
                   turns: _showIngredients ? 0.5 : 0,
                   duration: AppTheme.motion(context, AppTheme.fast),
-                  child: const Icon(Icons.expand_more, color: AppTheme.muted),
+                  child: Icon(Icons.expand_more, color: AppTheme.muted),
                 ),
               ),
             ),
@@ -617,7 +617,7 @@ class _RecipeResultState extends State<_RecipeResult> {
                                 Expanded(
                                   child: Text(
                                     ingredient.name,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       color: AppTheme.ink,
                                       fontSize: 16,
                                     ),
@@ -625,7 +625,7 @@ class _RecipeResultState extends State<_RecipeResult> {
                                 ),
                                 Text(
                                   ingredientQuantity(ingredient),
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     color: AppTheme.muted,
                                     fontSize: 15,
                                   ),
@@ -885,7 +885,7 @@ class _ProductPlannerState extends State<_ProductPlanner> {
                 : (value) => setState(() => _branchId = value),
           ),
         const SizedBox(height: 12),
-        const Text(
+        Text(
           'Revisa los productos y sus etiquetas: sus atributos no están verificados.',
           style: TextStyle(color: AppTheme.muted, fontSize: 14),
         ),
@@ -952,7 +952,7 @@ class _ProductPlannerState extends State<_ProductPlanner> {
             padding: const EdgeInsets.only(top: 10),
             child: Text(
               'Sin seleccionar: ${route.missing.join(', ')}',
-              style: const TextStyle(color: AppTheme.muted, fontSize: 14),
+              style: TextStyle(color: AppTheme.muted, fontSize: 14),
             ),
           ),
       ],
@@ -978,7 +978,7 @@ class _AssistantDecisionSummary extends StatelessWidget {
         children: [
           Text(
             'Elección del asistente: ${route.branchName}',
-            style: const TextStyle(
+            style: TextStyle(
               color: AppTheme.ink,
               fontSize: 16,
               fontWeight: FontWeight.w800,
@@ -987,7 +987,7 @@ class _AssistantDecisionSummary extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             '${route.stops.length} productos seleccionados; la ruta está lista.',
-            style: const TextStyle(color: AppTheme.muted, fontSize: 14),
+            style: TextStyle(color: AppTheme.muted, fontSize: 14),
           ),
           const SizedBox(height: 8),
           for (final stop in route.stops)
@@ -996,14 +996,14 @@ class _AssistantDecisionSummary extends StatelessWidget {
               child: Text(
                 '• ${stop.ingredientName} → ${stop.productName}'
                 '${stop.isSubstitute ? ' (reemplazo)' : ''}',
-                style: const TextStyle(color: AppTheme.ink, fontSize: 14),
+                style: TextStyle(color: AppTheme.ink, fontSize: 14),
               ),
             ),
           if (route.missing.isNotEmpty) ...[
             const SizedBox(height: 4),
             Text(
               'No encontrados: ${route.missing.join(', ')}',
-              style: const TextStyle(color: AppTheme.muted, fontSize: 14),
+              style: TextStyle(color: AppTheme.muted, fontSize: 14),
             ),
           ],
         ],
@@ -1060,7 +1060,7 @@ class _PlannerRow extends StatelessWidget {
                     ),
                     Text(
                       row.detail,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppTheme.muted,
                         fontSize: 14,
                       ),
@@ -1072,13 +1072,13 @@ class _PlannerRow extends StatelessWidget {
             if (price != null && !excluded)
               Text(
                 formatBs(price),
-                style: const TextStyle(
+                style: TextStyle(
                   color: AppTheme.ink,
                   fontSize: 15,
                   fontWeight: FontWeight.w800,
                 ),
               ),
-            const Icon(Icons.chevron_right_rounded, color: AppTheme.muted),
+            Icon(Icons.chevron_right_rounded, color: AppTheme.muted),
           ],
         ),
       ),
@@ -1110,7 +1110,7 @@ class _SuggestedBranch extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Icon(Icons.location_on_outlined, color: AppTheme.green),
+          Icon(Icons.location_on_outlined, color: AppTheme.green),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -1118,7 +1118,7 @@ class _SuggestedBranch extends StatelessWidget {
               children: [
                 Text(
                   name,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppTheme.green,
                     fontSize: 17,
                     fontWeight: FontWeight.w800,
@@ -1127,7 +1127,7 @@ class _SuggestedBranch extends StatelessWidget {
                 if (detail != null)
                   Text(
                     detail!,
-                    style: const TextStyle(color: AppTheme.muted, fontSize: 14),
+                    style: TextStyle(color: AppTheme.muted, fontSize: 14),
                   ),
               ],
             ),
@@ -1141,7 +1141,7 @@ class _SuggestedBranch extends StatelessWidget {
                 for (final branch in branches.entries)
                   PopupMenuItem(value: branch.key, child: Text(branch.value)),
               ],
-              icon: const Icon(Icons.expand_more, color: AppTheme.green),
+              icon: Icon(Icons.expand_more, color: AppTheme.green),
             ),
         ],
       ),
@@ -1200,7 +1200,7 @@ class _MissingProducts extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+        Text(
           'No hay en ningún supermercado',
           style: TextStyle(
             color: AppTheme.ink,
@@ -1240,14 +1240,14 @@ class _MissingProducts extends StatelessWidget {
                     children: [
                       Text(
                         item.name,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppTheme.ink,
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
                       if (item.substitutes.isEmpty)
-                        const Text('Sin reemplazo disponible', style: _hint)
+                        Text('Sin reemplazo disponible', style: _hint)
                       else
                         for (final substitute in item.substitutes)
                           Text(
@@ -1284,7 +1284,7 @@ class _BranchOption extends StatelessWidget {
   Widget build(BuildContext context) {
     final radius = BorderRadius.circular(AppTheme.radiusL);
     return Material(
-      color: Colors.white,
+      color: AppTheme.surface,
       shape: RoundedRectangleBorder(
         borderRadius: radius,
         side: BorderSide(
@@ -1305,7 +1305,7 @@ class _BranchOption extends StatelessWidget {
                   children: [
                     Text(
                       route.branchName,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppTheme.ink,
                         fontSize: 17,
                         fontWeight: FontWeight.w800,
@@ -1315,7 +1315,7 @@ class _BranchOption extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(Icons.chevron_right_rounded, color: AppTheme.muted),
+              Icon(Icons.chevron_right_rounded, color: AppTheme.muted),
             ],
           ),
         ),
@@ -1353,7 +1353,7 @@ class _AdminAnswer extends StatelessWidget {
             color: AppTheme.tint,
             borderRadius: BorderRadius.circular(AppTheme.radiusS),
           ),
-          child: const Row(
+          child: Row(
             children: [
               Icon(Icons.insights_outlined, color: AppTheme.green, size: 20),
               SizedBox(width: 8),
@@ -1371,7 +1371,7 @@ class _AdminAnswer extends StatelessWidget {
         const SizedBox(height: 14),
         Text(
           request.message!,
-          style: const TextStyle(
+          style: TextStyle(
             color: AppTheme.ink,
             fontSize: 18,
             height: 1.5,
@@ -1450,7 +1450,7 @@ class _StockBar extends StatelessWidget {
                   Expanded(
                     child: Text(
                       row.name,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppTheme.ink,
                         fontSize: 17,
                         fontWeight: FontWeight.w700,

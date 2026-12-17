@@ -57,7 +57,7 @@ class InstructionCard extends StatelessWidget {
         duration: duration,
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: navigating ? AppTheme.green : Colors.white,
+          color: navigating ? AppTheme.greenFill : AppTheme.surface,
           borderRadius: BorderRadius.circular(AppTheme.radiusXL),
           boxShadow: AppTheme.cardShadow,
         ),
@@ -84,7 +84,7 @@ class InstructionCard extends StatelessWidget {
                     icon,
                     key: ValueKey(icon),
                     size: 30,
-                    color: AppTheme.ink,
+                    color: AppTheme.onLime,
                   ),
                 ),
               ),
@@ -192,7 +192,7 @@ class MapButton extends StatelessWidget {
             boxShadow: AppTheme.cardShadow,
           ),
           child: Material(
-            color: Colors.white,
+            color: AppTheme.surface,
             borderRadius: radius,
             child: InkWell(
               borderRadius: radius,

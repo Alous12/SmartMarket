@@ -109,13 +109,13 @@ class _ProductChoiceSheetState extends State<_ProductChoiceSheet> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const SectionLabel('Ingrediente'),
+                        SectionLabel('Ingrediente'),
                         const SizedBox(height: 4),
                         Text(
                           widget.quantity == null
                               ? item.name
                               : '${item.name} · ${widget.quantity}',
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: AppTheme.ink,
                             fontSize: 26,
                             fontWeight: FontWeight.w800,
@@ -144,7 +144,7 @@ class _ProductChoiceSheetState extends State<_ProductChoiceSheet> {
                     color: AppTheme.tint,
                     borderRadius: BorderRadius.circular(AppTheme.radiusM),
                   ),
-                  child: const Row(
+                  child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Padding(
@@ -188,7 +188,7 @@ class _ProductChoiceSheetState extends State<_ProductChoiceSheet> {
             const SizedBox(height: 16),
             Flexible(
               child: widget.options.isEmpty
-                  ? const Padding(
+                  ? Padding(
                       padding: EdgeInsets.symmetric(
                         horizontal: 20,
                         vertical: 12,
@@ -282,7 +282,7 @@ class _OptionCard extends StatelessWidget {
       child: AnimatedContainer(
         duration: AppTheme.motion(context, AppTheme.fast),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppTheme.surface,
           borderRadius: radius,
           border: Border.all(
             color: selected ? AppTheme.green : AppTheme.border,
@@ -307,7 +307,7 @@ class _OptionCard extends StatelessWidget {
                       children: [
                         Text(
                           option.name,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: AppTheme.ink,
                             fontSize: 17,
                             fontWeight: FontWeight.w700,
@@ -317,7 +317,7 @@ class _OptionCard extends StatelessWidget {
                         const SizedBox(height: 2),
                         Text(
                           place,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: AppTheme.muted,
                             fontSize: 14,
                           ),
@@ -328,7 +328,7 @@ class _OptionCard extends StatelessWidget {
                           runSpacing: 4,
                           children: [
                             if (cheapest)
-                              const _Tag(
+                              _Tag(
                                 label: 'La más barata',
                                 background: AppTheme.lime,
                                 foreground: AppTheme.ink,
@@ -340,7 +340,7 @@ class _OptionCard extends StatelessWidget {
                                 foreground: AppTheme.green,
                               ),
                             if (option.isSubstitute)
-                              const _Tag(
+                              _Tag(
                                 label: 'Reemplazo',
                                 background: AppTheme.warningTint,
                                 foreground: AppTheme.warning,
@@ -356,7 +356,7 @@ class _OptionCard extends StatelessWidget {
                     children: [
                       Text(
                         formatBs(option.price),
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppTheme.ink,
                           fontSize: 17,
                           fontWeight: FontWeight.w800,
@@ -389,9 +389,9 @@ class _Radio extends StatelessWidget {
       height: 32,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: selected ? AppTheme.green : Colors.white,
+        color: selected ? AppTheme.greenFill : AppTheme.surface,
         border: Border.all(
-          color: selected ? AppTheme.green : const Color(0xFFDDE1D8),
+          color: selected ? AppTheme.green : AppTheme.outline,
           width: 2.5,
         ),
       ),

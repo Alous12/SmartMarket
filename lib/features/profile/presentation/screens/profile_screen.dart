@@ -11,6 +11,7 @@ import '../../../auth/presentation/providers/auth_provider.dart';
 import '../../../users/data/user_api.dart';
 import '../../../users/domain/entities/user.dart';
 import '../../../users/presentation/providers/users_providers.dart';
+import '../../../../app/providers/theme_provider.dart';
 
 /// Datos de la persona con la sesión iniciada.
 final profileProvider = FutureProvider.autoDispose<User>(
@@ -131,7 +132,7 @@ class _ProfileBodyState extends ConsumerState<_ProfileBody> {
               height: 76,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: AppTheme.green,
+                color: AppTheme.greenFill,
                 borderRadius: BorderRadius.circular(AppTheme.radiusL + 2),
               ),
               child: Text(
@@ -150,7 +151,7 @@ class _ProfileBodyState extends ConsumerState<_ProfileBody> {
                 children: [
                   Text(
                     '${_user.name} ${_user.lastName}',
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppTheme.ink,
                       fontSize: 28,
                       fontWeight: FontWeight.w800,
@@ -163,19 +164,19 @@ class _ProfileBodyState extends ConsumerState<_ProfileBody> {
                         child: Text(
                           _user.email,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: AppTheme.muted,
                             fontSize: 16,
                           ),
                         ),
                       ),
-                      const Text(
+                      Text(
                         ' · ',
                         style: TextStyle(color: AppTheme.muted, fontSize: 16),
                       ),
                       Text(
                         admin ? 'Administrador' : 'Cliente',
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppTheme.muted,
                           fontSize: 16,
                         ),
@@ -189,7 +190,7 @@ class _ProfileBodyState extends ConsumerState<_ProfileBody> {
         ),
         if (!admin) ...[
           const SizedBox(height: 24),
-          const SectionLabel('Cómo elige tu asistente'),
+          SectionLabel('Cómo elige tu asistente'),
           const SizedBox(height: 10),
           _Group(
             children: settings.when(
@@ -237,7 +238,7 @@ class _ProfileBodyState extends ConsumerState<_ProfileBody> {
           ),
         ],
         const SizedBox(height: 24),
-        const SectionLabel('Tu cuenta'),
+        SectionLabel('Tu cuenta'),
         const SizedBox(height: 10),
         _Group(
           children: [
@@ -250,15 +251,30 @@ class _ProfileBodyState extends ConsumerState<_ProfileBody> {
             _NavRow(title: 'Cambiar contraseña', onTap: _openPassword),
           ],
         ),
+        const SizedBox(height: 24),
+        SectionLabel('Apariencia'),
+        const SizedBox(height: 10),
+        _Group(
+          children: [
+            _SwitchRow(
+              title: 'Modo oscuro',
+              subtitle: 'Colores para usar con poca luz',
+              value: ref.watch(darkModeProvider),
+              onChanged: ref.read(darkModeProvider.notifier).set,
+            ),
+          ],
+        ),
         const SizedBox(height: 28),
         Center(
-          child: TextButton(
+          child: OutlinedButton.icon(
             onPressed: () => ref.read(authControllerProvider.notifier).logout(),
-            style: TextButton.styleFrom(
+            style: OutlinedButton.styleFrom(
               foregroundColor: AppTheme.danger,
-              minimumSize: const Size(200, 52),
+              side: BorderSide(color: AppTheme.danger, width: 1.5),
+              minimumSize: const Size.fromHeight(56),
             ),
-            child: const Text('Cerrar sesión'),
+            icon: const Icon(Icons.logout_rounded),
+            label: const Text('Cerrar sesión'),
           ),
         ),
       ],
@@ -275,12 +291,16 @@ class _Group extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppTheme.surface,
         borderRadius: BorderRadius.circular(AppTheme.radiusXL),
         border: Border.all(color: AppTheme.border, width: 1.5),
       ),
       clipBehavior: Clip.antiAlias,
-      child: Column(children: children),
+      // Los ListTile pintan su pulsación sobre el Material más cercano.
+      child: Material(
+        type: MaterialType.transparency,
+        child: Column(children: children),
+      ),
     );
   }
 }
@@ -304,7 +324,7 @@ class _SwitchRow extends StatelessWidget {
       contentPadding: const EdgeInsets.fromLTRB(20, 10, 16, 10),
       title: Text(
         title,
-        style: const TextStyle(
+        style: TextStyle(
           color: AppTheme.ink,
           fontSize: 19,
           fontWeight: FontWeight.w800,
@@ -312,7 +332,7 @@ class _SwitchRow extends StatelessWidget {
       ),
       subtitle: Text(
         subtitle,
-        style: const TextStyle(color: AppTheme.muted, fontSize: 15),
+        style: TextStyle(color: AppTheme.muted, fontSize: 15),
       ),
       value: value,
       onChanged: onChanged,
@@ -341,7 +361,7 @@ class _NavRow extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppTheme.ink,
                       fontSize: 19,
                       fontWeight: FontWeight.w800,
@@ -350,7 +370,7 @@ class _NavRow extends StatelessWidget {
                   if (subtitle != null)
                     Text(
                       subtitle!,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppTheme.muted,
                         fontSize: 15,
                       ),
@@ -358,7 +378,7 @@ class _NavRow extends StatelessWidget {
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right_rounded, color: AppTheme.muted),
+            Icon(Icons.chevron_right_rounded, color: AppTheme.muted),
           ],
         ),
       ),
@@ -385,7 +405,7 @@ class _SubHeader extends StatelessWidget {
               title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
+              style: TextStyle(
                 color: AppTheme.ink,
                 fontSize: 26,
                 fontWeight: FontWeight.w800,
@@ -687,12 +707,12 @@ class _ErrorText extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Icon(Icons.error_outline, size: 20, color: AppTheme.danger),
+          Icon(Icons.error_outline, size: 20, color: AppTheme.danger),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
               message,
-              style: const TextStyle(
+              style: TextStyle(
                 color: AppTheme.danger,
                 fontWeight: FontWeight.w600,
               ),
@@ -711,7 +731,7 @@ class _Spinner extends StatelessWidget {
   Widget build(BuildContext context) => const SizedBox(
     width: 22,
     height: 22,
-    child: CircularProgressIndicator(strokeWidth: 2.4, color: AppTheme.ink),
+    child: CircularProgressIndicator(strokeWidth: 2.4, color: AppTheme.onLime),
   );
 }
 

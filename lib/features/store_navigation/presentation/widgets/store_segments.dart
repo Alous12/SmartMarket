@@ -20,7 +20,7 @@ class StoreSegments extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(6),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppTheme.surface,
         borderRadius: BorderRadius.circular(AppTheme.radiusXL),
         boxShadow: AppTheme.cardShadow,
       ),
@@ -36,7 +36,7 @@ class StoreSegments extends StatelessWidget {
                   duration: duration,
                   curve: Curves.easeOutCubic,
                   decoration: BoxDecoration(
-                    color: option == store ? AppTheme.green : Colors.white,
+                    color: option == store ? AppTheme.greenFill : AppTheme.surface,
                     borderRadius: BorderRadius.circular(AppTheme.radiusL),
                   ),
                   child: Material(

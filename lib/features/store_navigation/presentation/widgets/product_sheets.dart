@@ -309,7 +309,7 @@ class _ProductListViewState extends ConsumerState<ProductListView> {
           ),
         ),
         if (visible.isEmpty)
-          const SliverToBoxAdapter(
+          SliverToBoxAdapter(
             child: Padding(
               padding: EdgeInsets.all(32),
               child: Text(
@@ -420,7 +420,7 @@ class _ProductListViewState extends ConsumerState<ProductListView> {
                   children: [
                     Text(
                       title,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppTheme.ink,
                         fontSize: 20,
                         fontWeight: FontWeight.w800,
@@ -429,7 +429,7 @@ class _ProductListViewState extends ConsumerState<ProductListView> {
                     if (subtitle != null)
                       Text(
                         subtitle,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppTheme.muted,
                           fontSize: 14,
                         ),
@@ -496,7 +496,7 @@ class _ProductListViewState extends ConsumerState<ProductListView> {
                         ? null
                         : TextButton(
                             onPressed: widget.onAskAssistant,
-                            child: const Text(
+                            child: Text(
                               'Preguntar a la IA',
                               style: TextStyle(
                                 decoration: TextDecoration.underline,
@@ -507,7 +507,7 @@ class _ProductListViewState extends ConsumerState<ProductListView> {
                   ),
                 ),
                 if (attention.isEmpty)
-                  const SliverToBoxAdapter(
+                  SliverToBoxAdapter(
                     child: Padding(
                       padding: EdgeInsets.symmetric(horizontal: 18),
                       child: Text(
@@ -610,7 +610,7 @@ class _ProductListViewState extends ConsumerState<ProductListView> {
                       for (final sort in _AdminSort.values)
                         PopupMenuItem(value: sort, child: Text(sort.label)),
                     ],
-                    child: const Padding(
+                    child: Padding(
                       padding: EdgeInsets.all(8),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -631,7 +631,7 @@ class _ProductListViewState extends ConsumerState<ProductListView> {
                 ),
               ),
               if (all.isEmpty)
-                const SliverToBoxAdapter(
+                SliverToBoxAdapter(
                   child: Padding(
                     padding: EdgeInsets.fromLTRB(18, 8, 18, 0),
                     child: Text(
@@ -690,26 +690,26 @@ class _SearchBox extends StatelessWidget {
   Widget build(BuildContext context) {
     final border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(AppTheme.radiusL),
-      borderSide: const BorderSide(color: Color(0xFFDDE1D8), width: 1.5),
+      borderSide: BorderSide(color: AppTheme.outline, width: 1.5),
     );
     return TextField(
       onChanged: onChanged,
       textInputAction: TextInputAction.search,
-      style: const TextStyle(fontSize: 17, color: AppTheme.ink),
+      style: TextStyle(fontSize: 17, color: AppTheme.ink),
       decoration: InputDecoration(
         hintText: hint,
-        hintStyle: const TextStyle(color: AppTheme.muted, fontSize: 17),
-        prefixIcon: const Padding(
+        hintStyle: TextStyle(color: AppTheme.muted, fontSize: 17),
+        prefixIcon: Padding(
           padding: EdgeInsets.only(left: 14, right: 6),
           child: Icon(Icons.search_rounded, color: AppTheme.muted),
         ),
         filled: true,
-        fillColor: Colors.white,
+        fillColor: AppTheme.surface,
         contentPadding: const EdgeInsets.symmetric(vertical: 20),
         border: border,
         enabledBorder: border,
         focusedBorder: border.copyWith(
-          borderSide: const BorderSide(color: AppTheme.green, width: 2),
+          borderSide: BorderSide(color: AppTheme.green, width: 2),
         ),
       ),
     );
@@ -738,10 +738,10 @@ class _ProductCard extends StatelessWidget {
     return Semantics(
       onLongPressHint: 'Renombrar',
       child: Material(
-        color: Colors.white,
+        color: AppTheme.surface,
         shape: RoundedRectangleBorder(
           borderRadius: radius,
-          side: const BorderSide(color: AppTheme.border, width: 1.5),
+          side: BorderSide(color: AppTheme.border, width: 1.5),
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -790,7 +790,7 @@ class _ProductCard extends StatelessWidget {
                   name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppTheme.ink,
                     fontSize: 17,
                     fontWeight: FontWeight.w800,
@@ -800,7 +800,7 @@ class _ProductCard extends StatelessWidget {
                   productPlace(product),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: AppTheme.muted, fontSize: 15),
+                  style: TextStyle(color: AppTheme.muted, fontSize: 15),
                 ),
                 const SizedBox(height: 8),
                 Row(
@@ -810,7 +810,7 @@ class _ProductCard extends StatelessWidget {
                         product.price == null ? '' : formatBs(product.price!),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppTheme.ink,
                           fontSize: 18,
                           fontWeight: FontWeight.w800,
@@ -830,7 +830,7 @@ class _ProductCard extends StatelessWidget {
                             height: 52,
                             child: Icon(
                               Icons.near_me_outlined,
-                              color: AppTheme.ink,
+                              color: AppTheme.onLime,
                             ),
                           ),
                         ),
@@ -950,7 +950,7 @@ class _InventorySummary extends StatelessWidget {
             alignment: Alignment.centerLeft,
             child: Text(
               formatBs(value),
-              style: const TextStyle(
+              style: TextStyle(
                 color: AppTheme.green,
                 fontSize: 32,
                 fontWeight: FontWeight.w800,
@@ -960,7 +960,7 @@ class _InventorySummary extends StatelessWidget {
           ),
           const SizedBox(height: 14),
           if (stocked.isEmpty)
-            const Text(
+            Text(
               'El inventario detallado aún no está disponible.',
               style: TextStyle(color: AppTheme.muted, fontSize: 15),
             )
@@ -1031,7 +1031,7 @@ class _SummaryTile extends StatelessWidget {
             fit: BoxFit.scaleDown,
             child: Text(
               label,
-              style: const TextStyle(color: AppTheme.muted, fontSize: 13),
+              style: TextStyle(color: AppTheme.muted, fontSize: 13),
             ),
           ),
         ],
@@ -1062,10 +1062,10 @@ class _AdminProductRow extends StatelessWidget {
     final stock = product.stock;
     final radius = BorderRadius.circular(AppTheme.radiusL);
     return Material(
-      color: Colors.white,
+      color: AppTheme.surface,
       shape: RoundedRectangleBorder(
         borderRadius: radius,
-        side: const BorderSide(color: AppTheme.border, width: 1.5),
+        side: BorderSide(color: AppTheme.border, width: 1.5),
       ),
       child: InkWell(
         borderRadius: radius,
@@ -1082,7 +1082,7 @@ class _AdminProductRow extends StatelessWidget {
                   children: [
                     Text(
                       name,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppTheme.ink,
                         fontSize: 18,
                         fontWeight: FontWeight.w800,
@@ -1100,7 +1100,7 @@ class _AdminProductRow extends StatelessWidget {
                                   : product.category,
                               shelf: product.shelf,
                             ),
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppTheme.muted,
                         fontSize: 15,
                       ),
@@ -1124,7 +1124,7 @@ class _AdminProductRow extends StatelessWidget {
                   if (product.price != null)
                     Text(
                       formatBs(product.price!),
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppTheme.ink,
                         fontSize: 16,
                         fontWeight: FontWeight.w800,
@@ -1168,12 +1168,12 @@ class _PencilButton extends StatelessWidget {
     return Tooltip(
       message: 'Renombrar',
       child: Material(
-        color: tinted ? AppTheme.tint : Colors.white,
+        color: tinted ? AppTheme.tint : AppTheme.surface,
         shape: const CircleBorder(),
         child: InkWell(
           customBorder: const CircleBorder(),
           onTap: onPressed,
-          child: const SizedBox(
+          child: SizedBox(
             width: 44,
             height: 44,
             child: Icon(Icons.edit_outlined, size: 20, color: AppTheme.green),

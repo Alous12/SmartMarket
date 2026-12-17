@@ -83,7 +83,7 @@ class StaffScreen extends ConsumerWidget {
                   ),
                 ),
                 dividerColor: Colors.transparent,
-                labelColor: AppTheme.ink,
+                labelColor: AppTheme.onLime,
                 unselectedLabelColor: AppTheme.onNightMuted,
                 labelStyle: TextStyle(
                   fontSize: 14,
@@ -245,7 +245,7 @@ class _AddProductTabState extends ConsumerState<_AddProductTab> {
     final options = ref.watch(staffOptionsProvider);
     return options.when(
       loading: () =>
-          const Center(child: CircularProgressIndicator(color: AppTheme.green)),
+          Center(child: CircularProgressIndicator(color: AppTheme.green)),
       error: (error, _) => EmptyOrErrorState(
         title: error.toString(),
         onRetry: () => ref.invalidate(staffOptionsProvider),
@@ -375,8 +375,8 @@ class _AddProductTabState extends ConsumerState<_AddProductTab> {
               ),
             ),
             DecoratedBox(
-              decoration: const BoxDecoration(
-                color: Colors.white,
+              decoration: BoxDecoration(
+                color: AppTheme.surface,
                 border: Border(top: BorderSide(color: AppTheme.border)),
               ),
               child: SafeArea(
@@ -389,7 +389,7 @@ class _AddProductTabState extends ConsumerState<_AddProductTab> {
                       minimumSize: const Size.fromHeight(AppTheme.buttonHeight),
                     ),
                     icon: _saving
-                        ? const SizedBox.square(
+                        ? SizedBox.square(
                             dimension: 18,
                             child: CircularProgressIndicator(
                               strokeWidth: 2,
@@ -525,9 +525,9 @@ class _LocationFields extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 10),
               child: Row(
                 children: [
-                  const Icon(Icons.tune, size: 20, color: AppTheme.green),
+                  Icon(Icons.tune, size: 20, color: AppTheme.green),
                   const SizedBox(width: 8),
-                  const Expanded(
+                  Expanded(
                     child: Text(
                       'Avanzado',
                       style: TextStyle(
@@ -540,7 +540,7 @@ class _LocationFields extends StatelessWidget {
                   AnimatedRotation(
                     turns: open ? 0.5 : 0,
                     duration: AppTheme.motion(context, AppTheme.fast),
-                    child: const Icon(Icons.expand_more, color: AppTheme.muted),
+                    child: Icon(Icons.expand_more, color: AppTheme.muted),
                   ),
                 ],
               ),
@@ -564,7 +564,7 @@ class _LocationFields extends StatelessWidget {
                       color: AppTheme.tint,
                       borderRadius: BorderRadius.circular(AppTheme.radiusS),
                     ),
-                    child: const Row(
+                    child: Row(
                       children: [
                         Icon(
                           Icons.info_outline,
@@ -625,7 +625,7 @@ class _MoveProductTab extends ConsumerWidget {
     final options = ref.watch(staffOptionsProvider);
     return products.when(
       loading: () =>
-          const Center(child: CircularProgressIndicator(color: AppTheme.green)),
+          Center(child: CircularProgressIndicator(color: AppTheme.green)),
       error: (error, _) => EmptyOrErrorState(
         title: error.toString(),
         onRetry: () => ref.invalidate(staffProductsProvider),
@@ -667,14 +667,14 @@ class _MoveProductTab extends ConsumerWidget {
                           color: AppTheme.tint,
                           borderRadius: BorderRadius.circular(AppTheme.radiusS),
                         ),
-                        child: const Icon(
+                        child: Icon(
                           Icons.inventory_2_outlined,
                           color: AppTheme.green,
                         ),
                       ),
                       title: Text(
                         p.name,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppTheme.ink,
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
@@ -683,12 +683,12 @@ class _MoveProductTab extends ConsumerWidget {
                       subtitle: Text(
                         '${p.sku} · ${p.branchName == null ? '' : '${p.branchName} · '}${p.sectionName ?? 'Sin ubicación'}'
                         '${p.shelf == null ? '' : ' · ${p.shelf}'}',
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppTheme.muted,
                           fontSize: 13,
                         ),
                       ),
-                      trailing: const Icon(
+                      trailing: Icon(
                         Icons.chevron_right,
                         color: AppTheme.muted,
                       ),
@@ -740,7 +740,7 @@ class _AdminIntro extends StatelessWidget {
               color: AppTheme.lime,
               borderRadius: BorderRadius.circular(AppTheme.radiusS),
             ),
-            child: Icon(icon, color: AppTheme.ink),
+            child: Icon(icon, color: AppTheme.onLime),
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -749,7 +749,7 @@ class _AdminIntro extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppTheme.ink,
                     fontSize: 17,
                     fontWeight: FontWeight.w700,
@@ -758,7 +758,7 @@ class _AdminIntro extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   subtitle,
-                  style: const TextStyle(color: AppTheme.muted, fontSize: 14),
+                  style: TextStyle(color: AppTheme.muted, fontSize: 14),
                 ),
               ],
             ),

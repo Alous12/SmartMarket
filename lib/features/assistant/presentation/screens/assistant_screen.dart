@@ -221,7 +221,7 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Padding(
+            Padding(
               padding: EdgeInsets.fromLTRB(20, 0, 20, 8),
               child: Text(
                 'Elige el supermercado',
@@ -235,7 +235,7 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
             for (final option in Supermarket.values)
               ListTile(
                 contentPadding: const EdgeInsets.symmetric(horizontal: 20),
-                leading: const Icon(
+                leading: Icon(
                   Icons.storefront_outlined,
                   color: AppTheme.green,
                 ),
@@ -244,7 +244,7 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
                 trailing: option == ref.read(selectedStoreProvider)
-                    ? const Icon(Icons.check_circle, color: AppTheme.green)
+                    ? Icon(Icons.check_circle, color: AppTheme.green)
                     : null,
                 onTap: () => Navigator.pop(context, option),
               ),
@@ -411,14 +411,14 @@ class _ClientHeader extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       'Asistente SmartMarket',
                       style: TextStyle(color: AppTheme.muted, fontSize: 16),
                     ),
                     const SizedBox(height: 2),
                     Semantics(
                       header: true,
-                      child: const Text(
+                      child: Text(
                         '¿Qué quieres cocinar hoy?',
                         style: TextStyle(
                           color: AppTheme.ink,
@@ -434,7 +434,7 @@ class _ClientHeader extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               repeating
-                  ? const SizedBox(
+                  ? SizedBox(
                       width: 56,
                       height: 56,
                       child: Padding(
@@ -549,7 +549,7 @@ class _Welcome extends StatelessWidget {
               const Center(child: AssistantAvatar(size: 64)),
               const SizedBox(height: 16),
               if (admin) ...[
-                const Text(
+                Text(
                   '¿Qué quieres saber de tu supermercado?',
                   textAlign: TextAlign.center,
                   style: TextStyle(
@@ -566,7 +566,7 @@ class _Welcome extends StatelessWidget {
                     ? 'Consulta el inventario, categorías, stock y ubicaciones de tu sucursal.'
                     : 'Te digo qué supermercado tiene los ingredientes y te llevo por la ruta.',
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   color: AppTheme.muted,
                   fontSize: 16,
                   height: 1.4,
@@ -595,7 +595,7 @@ class _Welcome extends StatelessWidget {
                         Expanded(
                           child: Text(
                             text,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: AppTheme.ink,
                               fontSize: 16,
                               fontWeight: FontWeight.w500,
@@ -721,7 +721,7 @@ class _RequestField extends ConsumerWidget {
     final radius = BorderRadius.circular(AppTheme.radiusL);
     final border = OutlineInputBorder(
       borderRadius: radius,
-      borderSide: const BorderSide(color: Color(0xFFDDE1D8), width: 1.5),
+      borderSide: BorderSide(color: AppTheme.outline, width: 1.5),
     );
     final voice = ref.watch(voiceServiceProvider);
     return Column(
@@ -737,17 +737,17 @@ class _RequestField extends ConsumerWidget {
                 maxLines: 4,
                 keyboardType: TextInputType.multiline,
                 textCapitalization: TextCapitalization.sentences,
-                style: const TextStyle(color: AppTheme.ink, fontSize: 17),
+                style: TextStyle(color: AppTheme.ink, fontSize: 17),
                 decoration: InputDecoration(
                   hintText: admin
                       ? 'Pregunta lo que quieras sobre tu sucursal…'
                       : 'Escribe un plato o un producto…',
-                  hintStyle: const TextStyle(
+                  hintStyle: TextStyle(
                     color: AppTheme.muted,
                     fontSize: 17,
                   ),
                   filled: true,
-                  fillColor: Colors.white,
+                  fillColor: AppTheme.surface,
                   constraints: const BoxConstraints(minHeight: 60),
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: 18,
@@ -756,7 +756,7 @@ class _RequestField extends ConsumerWidget {
                   border: border,
                   enabledBorder: border,
                   focusedBorder: border.copyWith(
-                    borderSide: const BorderSide(
+                    borderSide: BorderSide(
                       color: AppTheme.green,
                       width: 2,
                     ),
@@ -840,7 +840,7 @@ class _RequestField extends ConsumerWidget {
                         ? AppTheme.track
                         : admin
                         ? AppTheme.night
-                        : AppTheme.green,
+                        : AppTheme.greenFill,
                     borderRadius: radius,
                   ),
                   child: Material(
@@ -852,7 +852,7 @@ class _RequestField extends ConsumerWidget {
                         width: 60,
                         height: 60,
                         child: sending
-                            ? const Padding(
+                            ? Padding(
                                 padding: EdgeInsets.all(18),
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2.5,

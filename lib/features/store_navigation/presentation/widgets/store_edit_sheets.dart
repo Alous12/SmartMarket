@@ -82,7 +82,7 @@ class _SheetTitle extends StatelessWidget {
       children: [
         Text(
           title,
-          style: const TextStyle(
+          style: TextStyle(
             color: AppTheme.ink,
             fontSize: 26,
             fontWeight: FontWeight.w800,
@@ -92,7 +92,7 @@ class _SheetTitle extends StatelessWidget {
         if (subtitle.isNotEmpty)
           Text(
             subtitle,
-            style: const TextStyle(color: AppTheme.muted, fontSize: 16),
+            style: TextStyle(color: AppTheme.muted, fontSize: 16),
           ),
       ],
     );
@@ -224,7 +224,7 @@ class _StockStepper extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text(
+        Text(
           'Stock',
           style: TextStyle(
             color: AppTheme.ink,
@@ -236,9 +236,9 @@ class _StockStepper extends StatelessWidget {
         Container(
           height: 58,
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: AppTheme.surface,
             borderRadius: BorderRadius.circular(AppTheme.radiusM),
-            border: Border.all(color: const Color(0xFFDDE1D8), width: 1.5),
+            border: Border.all(color: AppTheme.outline, width: 1.5),
           ),
           child: Row(
             children: [
@@ -247,7 +247,7 @@ class _StockStepper extends StatelessWidget {
                 onPressed: value <= 0
                     ? null
                     : () => onChanged((value - 1).clamp(0, double.infinity)),
-                icon: const Icon(Icons.remove_rounded, color: AppTheme.ink),
+                icon: Icon(Icons.remove_rounded, color: AppTheme.ink),
               ),
               Expanded(
                 child: Semantics(
@@ -257,7 +257,7 @@ class _StockStepper extends StatelessWidget {
                   child: Text(
                     text,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppTheme.ink,
                       fontSize: 19,
                       fontWeight: FontWeight.w800,
@@ -268,7 +268,7 @@ class _StockStepper extends StatelessWidget {
               IconButton(
                 tooltip: 'Sumar uno',
                 onPressed: () => onChanged(value + 1),
-                icon: const Icon(Icons.add_rounded, color: AppTheme.ink),
+                icon: Icon(Icons.add_rounded, color: AppTheme.ink),
               ),
             ],
           ),
@@ -391,7 +391,7 @@ class _ActionRow extends StatelessWidget {
                   ),
                   Text(
                     subtitle,
-                    style: const TextStyle(color: AppTheme.muted, fontSize: 15),
+                    style: TextStyle(color: AppTheme.muted, fontSize: 15),
                   ),
                 ],
               ),
@@ -524,7 +524,7 @@ class _NewProductScreenState extends State<_NewProductScreen> {
                       widget.title == 'Producto nuevo'
                           ? 'Nuevo producto'
                           : widget.title,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppTheme.ink,
                         fontSize: 26,
                         fontWeight: FontWeight.w800,
@@ -560,7 +560,7 @@ class _NewProductScreenState extends State<_NewProductScreen> {
                               ),
                               child: const Icon(
                                 Icons.location_on_outlined,
-                                color: AppTheme.ink,
+                                color: AppTheme.onLime,
                               ),
                             ),
                             const SizedBox(width: 14),
@@ -614,7 +614,7 @@ class _NewProductScreenState extends State<_NewProductScreen> {
                           (v ?? '').trim().isEmpty ? 'Escribe un nombre' : null,
                     ),
                     const SizedBox(height: 20),
-                    const Text(
+                    Text(
                       'Categoría',
                       style: TextStyle(
                         color: AppTheme.ink,
@@ -639,7 +639,7 @@ class _NewProductScreenState extends State<_NewProductScreen> {
                       ],
                     ),
                     if (_categoryMissing)
-                      const Padding(
+                      Padding(
                         padding: EdgeInsets.only(top: 8),
                         child: Text(
                           'Elige una categoría',

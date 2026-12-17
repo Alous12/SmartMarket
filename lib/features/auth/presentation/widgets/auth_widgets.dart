@@ -49,12 +49,12 @@ class AuthErrorBanner extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Icon(Icons.error_outline, color: AppTheme.danger, size: 20),
+          Icon(Icons.error_outline, color: AppTheme.danger, size: 20),
           const SizedBox(width: AppTheme.space2),
           Expanded(
             child: Text(
               message,
-              style: const TextStyle(
+              style: TextStyle(
                 color: AppTheme.danger,
                 fontWeight: FontWeight.w600,
               ),

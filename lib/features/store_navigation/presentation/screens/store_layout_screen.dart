@@ -516,7 +516,7 @@ class _StoreLayoutScreenState extends ConsumerState<StoreLayoutScreen> {
           loading: () => Column(
             children: [
               _Header(store: store, layout: null, onMenu: _onMenu),
-              const Expanded(
+              Expanded(
                 child: Center(
                   child: CircularProgressIndicator(color: AppTheme.green),
                 ),
@@ -575,7 +575,7 @@ class _StoreLayoutScreenState extends ConsumerState<StoreLayoutScreen> {
               color: AppTheme.warningTint,
               borderRadius: BorderRadius.circular(AppTheme.radiusM),
             ),
-            child: const Row(
+            child: Row(
               children: [
                 Icon(Icons.cloud_off_rounded, color: AppTheme.warning),
                 SizedBox(width: 10),
@@ -608,7 +608,7 @@ class _StoreLayoutScreenState extends ConsumerState<StoreLayoutScreen> {
           child: Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: AppTheme.surface,
               borderRadius: BorderRadius.circular(AppTheme.radiusXL),
               border: Border.all(color: AppTheme.border, width: 1.5),
             ),
@@ -622,7 +622,7 @@ class _StoreLayoutScreenState extends ConsumerState<StoreLayoutScreen> {
                   sourceSlot: placing?.fromSlot,
                   onAisleSelected: (key) => setState(() => _aisleKey = key),
                 ),
-                const Padding(
+                Padding(
                   padding: EdgeInsets.fromLTRB(6, 8, 6, 2),
                   child: Text(
                     'Vista desde arriba · toca un sector para ver su pasillo',
@@ -660,7 +660,7 @@ class _StoreLayoutScreenState extends ConsumerState<StoreLayoutScreen> {
       );
       if (aisle == null) {
         slivers.add(
-          const SliverToBoxAdapter(
+          SliverToBoxAdapter(
             child: Padding(
               padding: EdgeInsets.all(32),
               child: Text(
@@ -760,7 +760,7 @@ class _StoreLayoutScreenState extends ConsumerState<StoreLayoutScreen> {
           padding: const EdgeInsets.fromLTRB(18, 12, 18, 8),
           child: Text(
             '${results.length} ${results.length == 1 ? 'resultado' : 'resultados'}',
-            style: const TextStyle(
+            style: TextStyle(
               color: AppTheme.ink,
               fontSize: 18,
               fontWeight: FontWeight.w800,
@@ -777,15 +777,15 @@ class _StoreLayoutScreenState extends ConsumerState<StoreLayoutScreen> {
             final product = results[index];
             final place = _placeOfProduct(layout, product);
             return ListTile(
-              tileColor: Colors.white,
+              tileColor: AppTheme.surface,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(AppTheme.radiusL),
-                side: const BorderSide(color: AppTheme.border, width: 1.5),
+                side: BorderSide(color: AppTheme.border, width: 1.5),
               ),
               contentPadding: const EdgeInsets.fromLTRB(16, 6, 10, 6),
               title: Text(
                 _nameOf(product),
-                style: const TextStyle(
+                style: TextStyle(
                   color: AppTheme.ink,
                   fontWeight: FontWeight.w800,
                 ),
@@ -948,7 +948,7 @@ class _AisleHeader extends StatelessWidget {
             header: true,
             child: Text(
               aisle.label,
-              style: const TextStyle(
+              style: TextStyle(
                 color: AppTheme.ink,
                 fontSize: 26,
                 fontWeight: FontWeight.w800,
@@ -959,13 +959,13 @@ class _AisleHeader extends StatelessWidget {
           if (categories.isNotEmpty)
             Text(
               categories.join(' · '),
-              style: const TextStyle(color: AppTheme.green, fontSize: 15),
+              style: TextStyle(color: AppTheme.green, fontSize: 15),
             ),
           Text(
             '${aisle.shelves.length} ${aisle.shelves.length == 1 ? 'estante' : 'estantes'} · '
             '${aisle.slotCount} espacios'
             '${free == 0 ? '' : ' · $free ${free == 1 ? 'libre' : 'libres'}'}',
-            style: const TextStyle(color: AppTheme.muted, fontSize: 14),
+            style: TextStyle(color: AppTheme.muted, fontSize: 14),
           ),
         ],
       ),
@@ -987,8 +987,8 @@ class _BottomBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DecoratedBox(
-      decoration: const BoxDecoration(
-        color: Colors.white,
+      decoration: BoxDecoration(
+        color: AppTheme.surface,
         border: Border(top: BorderSide(color: AppTheme.border)),
       ),
       child: SafeArea(

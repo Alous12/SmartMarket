@@ -60,8 +60,8 @@ class _NextStopSheetState extends State<NextStopSheet> {
         ? '${widget.nameOf(current!)} · ${index + 1} de ${stops.length}'
         : 'Siguiente parada · ${index + 1} de ${stops.length}';
     return Container(
-      decoration: const BoxDecoration(
-        color: Colors.white,
+      decoration: BoxDecoration(
+        color: AppTheme.surface,
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(AppTheme.radiusXL + 4),
         ),
@@ -93,7 +93,7 @@ class _NextStopSheetState extends State<NextStopSheet> {
                         width: 40,
                         height: 5,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFDDE1D8),
+                          color: AppTheme.outline,
                           borderRadius: BorderRadius.circular(3),
                         ),
                       ),
@@ -106,7 +106,7 @@ class _NextStopSheetState extends State<NextStopSheet> {
                   header,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppTheme.ink,
                     fontSize: 17,
                     fontWeight: FontWeight.w800,
@@ -288,10 +288,10 @@ class StopProduct extends StatelessWidget {
     ].join(' · ');
     return Row(
       children: [
-        const ProductPhoto(
+        ProductPhoto(
           size: 72,
           dashed: true,
-          color: Color(0xFFFDF1DC),
+          color: AppTheme.warningTint,
           iconColor: Color(0xFFB0721E),
         ),
         const SizedBox(width: 16),
@@ -304,7 +304,7 @@ class StopProduct extends StatelessWidget {
                   header!,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppTheme.muted,
                     fontSize: 14,
                     fontWeight: FontWeight.w800,
@@ -315,7 +315,7 @@ class StopProduct extends StatelessWidget {
                 name,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
+                style: TextStyle(
                   color: AppTheme.ink,
                   fontSize: 24,
                   fontWeight: FontWeight.w800,
@@ -326,7 +326,7 @@ class StopProduct extends StatelessWidget {
                 detail,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: AppTheme.muted, fontSize: 15),
+                style: TextStyle(color: AppTheme.muted, fontSize: 15),
               ),
             ],
           ),
@@ -359,12 +359,12 @@ class StopFinished extends StatelessWidget {
             child: const Icon(
               Icons.check_rounded,
               size: 28,
-              color: AppTheme.ink,
+              color: AppTheme.onLime,
             ),
           ),
         ),
         const SizedBox(width: 14),
-        const Expanded(
+        Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
